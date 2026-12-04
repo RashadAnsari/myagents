@@ -1,0 +1,19 @@
+---
+description: "Git worktrees go inside the project, under the agent's own folder: .claude/worktrees, .codex/worktrees, or .cursor/worktrees"
+alwaysApply: true
+---
+
+# Worktree location
+
+Every git worktree you create lives inside the project you are working on, in your own platform's folder:
+
+- Claude Code: `<project>/.claude/worktrees/<name>`
+- Codex: `<project>/.codex/worktrees/<name>`
+- Cursor: `<project>/.cursor/worktrees/<name>`
+
+`<project>` is the root of the main checkout (`git rev-parse --show-toplevel` run there), and `<name>` is a short name for the work, such as the branch name without its prefix.
+
+- Create worktrees with `git worktree add <project>/.<platform>/worktrees/<name> <branch>`. Never put one next to the project, in a temp folder, or in your home directory.
+- If `.<platform>/worktrees/` is not ignored by git in that project, add it to `.git/info/exclude`, not to `.gitignore`, so the project's tracked files stay unchanged.
+- When you spawn a subagent that works in a worktree, give it the path under the folder of the platform the subagent runs on.
+- Remove a worktree with `git worktree remove` when its work is done, merged, or abandoned.

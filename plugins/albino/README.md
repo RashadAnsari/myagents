@@ -92,6 +92,7 @@ Instructions every agent follows on every task. Each rule is one `plugins/albino
 | Rule | What it says |
 |------|--------------|
 | `single-commit-pr` | A pull request the agent opens has exactly one commit: it squashes the branch before opening it, then amends and force-pushes with `--force-with-lease` for every later change. It never rewrites a branch someone else pushed to |
+| `worktree-location` | Git worktrees go inside the project, under the agent's own folder: `<project>/.claude/worktrees/<name>`, `<project>/.codex/worktrees/<name>`, or `<project>/.cursor/worktrees/<name>`. The folder is kept out of git through `.git/info/exclude` |
 | `working-preferences` | Drafts for other people stay short and plain. Docs, comments, commit messages, and PR descriptions describe only what the code in hand does now, with no plans, ticket keys, or timing words, and no text guesses at other services or how the output will be used. A "why X?" question gets an answer and no edits |
 
 Cursor loads the rules from the plugin and lists them under it. Claude Code and Codex cannot, so the installer copies them into `~/.claude/rules/albino-<name>.md`, whose prefix marks them as albino's, and into a block between `<!-- albino:rules:begin -->` and `<!-- albino:rules:end -->` markers in `~/.codex/AGENTS.md`. Edit a rule and it takes effect after the next install: restart Claude Code and Codex, and reload the Cursor window. Reinstalling rewrites only those files and that block, and uninstalling removes them; your own rules and the rest of `AGENTS.md` are left alone.
