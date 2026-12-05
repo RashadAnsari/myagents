@@ -25,20 +25,20 @@ curl -fsSL https://raw.githubusercontent.com/RashadAnsari/myagents/master/instal
 
 ```
 myagents
-  ✓ Download        Saved to ~/.myagents (version 65f708b).
-  ✓ Requirements    All installed.
-  ✓ Apps            Found Claude Code, Cursor, Codex.
+  ✓ Download             Saved to ~/.myagents (version 65f708b).
+  ✓ Requirements         All installed.
+  ✓ Apps                 Found Claude Code, Cursor, Codex.
 
 albino
-  ✓ Claude Code     Installed. Restart open sessions to load it.
-  ✓ Cursor          Installed. Run 'Developer: Reload Window' to load it.
-  ✓ Codex           Installed. Restart Codex, then run /hooks once to trust its hooks.
+  ✓ Claude Code          Installed. Restart open sessions to load it.
+  ✓ Cursor               Installed. Run 'Developer: Reload Window' to load it.
+  ✓ Codex                Installed. Restart Codex, then run /hooks once to trust its hooks.
 
 ...
 
 Summary
-  ✓ agent-memory    Ready.
-  ✓ albino          Ready.
+  ✓ agent-memory         Ready.
+  ✓ albino               Ready.
   ...
 ```
 

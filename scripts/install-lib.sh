@@ -20,12 +20,12 @@ _output=""
 # column, so all plugins print the same shape.
 
 section() { printf '\n%s%s%s\n' "$_bold" "$1" "$_reset"; }
-ok() { printf '  %s✓%s %-15s %s\n' "$_green" "$_reset" "$1" "$2"; }
-note() { printf '  %s!%s %-15s %s\n' "$_yellow" "$_reset" "$1" "$2"; }
+ok() { printf '  %s✓%s %-20s %s\n' "$_green" "$_reset" "$1" "$2"; }
+note() { printf '  %s!%s %-20s %s\n' "$_yellow" "$_reset" "$1" "$2"; }
 
 # Prints the failure and the tail of the last quietly-run command's output.
 fail() {
-  printf '  %s✗%s %-15s %s\n' "$_red" "$_reset" "$1" "$2"
+  printf '  %s✗%s %-20s %s\n' "$_red" "$_reset" "$1" "$2"
   if [ -n "$_output" ]; then
     printf '%s\n' "$_output" | tail -n 5 | sed "s/^/      ${_dim}/;s/\$/${_reset}/"
     _output=""
