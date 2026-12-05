@@ -6,5 +6,6 @@
 # command  formula  needed by
 
 jq         jq       # albino hooks, skills_cli_repo_remove
-node       node     # ponytail hooks, security-audit, and the Skills CLI
+node       node     # ponytail hooks, security-audit, modern-web-guidance, brag, and the Skills CLI
 uv         uv       # agent-memory MCP server
+ffmpeg     ffmpeg   # brag videos and unslop story videos

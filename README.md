@@ -29,55 +29,17 @@ myagents
   ✓ Requirements    All installed.
   ✓ Apps            Found Claude Code, Cursor, Codex.
 
-agent-memory
-  ✓ Claude Code     Installed. Restart open sessions to load it.
-  ✓ Cursor          Installed. Run 'Developer: Reload Window' to load it.
-  ✓ Codex           Installed. Restart Codex, then run /hooks once to trust its hooks.
-
 albino
   ✓ Claude Code     Installed. Restart open sessions to load it.
   ✓ Cursor          Installed. Run 'Developer: Reload Window' to load it.
   ✓ Codex           Installed. Restart Codex, then run /hooks once to trust its hooks.
 
-archify
-  ✓ Claude Code     Installed. Restart open sessions to load it.
-  ✓ Cursor          Installed. Start a new chat to load it.
-  ✓ Codex           Installed. Restart Codex to load it.
-
-context7
-  ✓ Claude Code     Installed. Restart open sessions, then run /mcp once to sign in to Context7.
-  ✓ Cursor          Installed. Sign in to Context7 when Cursor asks, or from Cursor Settings > MCP.
-  ✓ Codex           Installed. Run 'codex mcp login context7' once to sign in.
-
-emil-skills
-  ✓ Claude Code     Installed. Restart open sessions to load it.
-  ✓ Cursor          Installed. Start a new chat to load it.
-  ✓ Codex           Installed. Restart Codex to load it.
-
-ponytail
-  ✓ Claude Code     Installed. Restart open sessions to load it.
-  ✓ Codex           Installed. Restart Codex, then run /hooks once to trust its hooks.
-  ✓ Cursor          Installed. Start a new chat to load it.
-
-security-audit
-  ✓ Claude Code     Installed. Restart open sessions to load it.
-  ✓ Cursor          Installed. Start a new chat to load it.
-  ✓ Codex           Installed. Restart Codex to load it.
-
-ui-ux-pro-max
-  ✓ Claude Code     Installed. Restart open sessions to load it.
-  ✓ Cursor          Installed. Start a new chat to load it.
-  ✓ Codex           Installed. Restart Codex to load it.
+...
 
 Summary
   ✓ agent-memory    Ready.
   ✓ albino          Ready.
-  ✓ archify         Ready.
-  ✓ context7        Ready.
-  ✓ emil-skills     Ready.
-  ✓ ponytail        Ready.
-  ✓ security-audit  Ready.
-  ✓ ui-ux-pro-max   Ready.
+  ...
 ```
 
 Then try it in any project:
@@ -97,15 +59,14 @@ To update, run the same install command again.
 
 ![myagents architecture](docs/architecture.png)
 
-The diagram is generated with [archify](#archify) from [docs/architecture.json](docs/architecture.json). Run `make diagram` to render and export it again.
+The diagram is generated with [archify](docs/third-party-plugins.md#archify) from [docs/architecture.json](docs/architecture.json). Run `make diagram` to render and export it again.
 
 ---
 
 ## Contents
 
 - [Architecture](#architecture)
-- [Plugins](#plugins): [agent-memory](#agent-memory), [albino](#albino), [archify](#archify), [context7](#context7), [emil-skills](#emil-skills), [ponytail](#ponytail), [security-audit](#security-audit), [ui-ux-pro-max](#ui-ux-pro-max)
-- [Platform support](#platform-support)
+- [Plugins](#plugins)
 - [Installing, updating, and uninstalling](#installing-updating-and-uninstalling)
 - [Contributing](#contributing)
 - [License](#license)
@@ -124,52 +85,11 @@ Memory is stored in `~/.agent-memory/memory.sqlite`, and uninstalling keeps it.
 
 The main plugin: review agents, workflow skills such as `/reviewcrew`, `/pr-review`, and `/commit-pr`, always-on knowledge skills, session hooks, and rules. See the [albino README](plugins/albino/README.md) for the full list and how each piece works on Claude Code, Cursor, and Codex.
 
-### archify
+### Third-party plugins
 
-[Archify](https://github.com/tt-a1i/archify) by tt-a1i turns a description, a repository, or pasted Mermaid into an interactive architecture, workflow, sequence, data-flow, or state diagram. The result is one self-contained HTML file with dark and light themes, node details, and path tracing, which you can open in any browser or send to someone, and export as PNG, SVG, or video. Ask for a diagram ("map this repository's runtime architecture", "show the checkout flow") and it activates on its own; for a repository, it can link each node to the source files behind it.
+myagents also installs nine plugins and skills from other authors: archify (architecture diagrams), brag (launch videos), context7 (current library docs), emil-skills (animation and interface polish), modern-web-guidance (modern browser APIs), ponytail (shortest working solution), security-audit (multi-agent security audit), ui-ux-pro-max (design database), and unslop (fixing AI-looking UI). See [docs/third-party-plugins.md](docs/third-party-plugins.md) for what each one does and what it needs.
 
-When it delivers a diagram it may check for a newer release to show a reminder, and never updates itself; set `ARCHIFY_UPDATE_CHECK_DISABLED=1` to turn that check off.
-
-### context7
-
-[Context7](https://github.com/upstash/context7) by Upstash gives agents current, version-specific documentation for libraries and frameworks, pulled from their source repositories, so they stop guessing at APIs that changed after their training data. It pairs with albino's `research-first` skill, which tells agents to check the docs before answering; Context7 is where they read them. Ask a library question and it resolves the library, then fetches the relevant docs.
-
-Sign in once per tool, so no API key is stored on disk: run `/mcp` in Claude Code, sign in when Cursor asks, or run `codex mcp login context7`.
-
-### emil-skills
-
-[Emil Kowalski's skills](https://github.com/emilkowalski/skills) teach agents the small interface details they tend to get wrong: the right easing and duration for an animation, a soft shadow instead of a hard border, motion that does not drop frames. They draw on his work at Vercel and Linear. The set covers building, reviewing, and auditing animations (`animate`, `animate-expo`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `animation-performance`, `animation-vocabulary`), general design (`emil-design-eng`, `apple-design`, `mobile-native`, `break-ui`, `prototype`, `pick-ui-library`), Swift (`write-swift`), and his Sonner toast library (`ask-sonner`). They complement albino's `frontend-design` skill, which sets a visual direction, and ui-ux-pro-max, which supplies styles and palettes; these focus on motion and polish.
-
-### ponytail
-
-[ponytail](https://github.com/DietrichGebert/ponytail) by Dietrich Gebert is a third-party plugin that pushes agents toward the shortest solution that works: YAGNI, standard library first, no abstractions nobody asked for.
-
-### security-audit
-
-[security-audit](https://github.com/cloudflare/security-audit-skill) by Cloudflare is the skill that seeded Cloudflare's vulnerability discovery harness. Ask for a security audit and it runs isolated agents through reconnaissance, coverage-led hunting, and validation, where a fresh agent tries to disprove every finding, then writes a report with confirmed findings and open leads. Reports default to `~/security-audit-skill/<repo-name>/`. It complements albino's `security-reviewer`, which gives a quicker single-pass review.
-
-Building or running the audited code needs an OS-level sandbox; without one, the skill reports those leads as unconfirmed instead of executing the target.
-
-### ui-ux-pro-max
-
-[UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) by nextlevelbuilder gives agents a searchable local design database: 79 styles, 192 product palettes, 74 font pairings, 119 UX guidelines, 25 chart types, and guidance for 22 stacks, from React and SwiftUI to Flutter and Tailwind. It activates on its own when you build, review, or fix an interface, and can generate a design system for your product. It overlaps with albino's `frontend-design` skill, which sets a visual direction; this one supplies the concrete styles, palettes, and stack rules.
-
-It ships seven skills: `ui-ux-pro-max`, `design`, `design-system`, `ui-styling` (shadcn/ui and Tailwind), `brand`, `banner-design`, and `slides`.
-
----
-
-## Platform support
-
-| | Claude Code | Cursor | Codex |
-|---|:---:|:---:|:---:|
-| agent-memory | ✓ | ✓ | ✓ after `/hooks` |
-| albino | ✓ | ✓ | ✓ after `/hooks` |
-| archify | ✓ | ✓ | ✓ |
-| context7 | ✓ | ✓ | ✓ |
-| emil-skills | ✓ | ✓ | ✓ |
-| ponytail | ✓ | ✓ | ✓ after `/hooks` |
-| security-audit | ✓ | ✓ | ✓ |
-| ui-ux-pro-max | ✓ | ✓ | ✓ |
+Every plugin works in Claude Code, Cursor, and Codex. In Codex, plugins with hooks (agent-memory, albino, ponytail) start working after you run `/hooks` once to trust them.
 
 ---
 
