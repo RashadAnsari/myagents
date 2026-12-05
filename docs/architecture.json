@@ -9,7 +9,7 @@
     "repository": {
       "url": "git@github.com:RashadAnsari/myagents.git",
       "link_mode": "local-only",
-      "revision": "df7d9234f4118ea3fd974fe392c20d3902bb778b"
+      "revision": "f2b4a778d478290e9ae65a5d80b0e39d9ddbb37a"
     }
   },
   "components": [
@@ -18,9 +18,9 @@
     { "id": "github", "type": "cloud", "label": "GitHub repo", "sublabel": "RashadAnsari/myagents", "pos": [250, 40], "size": [150, 60],
       "sources": [{ "path": "install.sh", "line": 5 }] },
     { "id": "rootinstall", "type": "backend", "label": "install.sh", "sublabel": "root installer", "pos": [250, 200], "size": [150, 60],
-      "sources": [{ "path": "install.sh", "line": 20, "end_line": 46 }, { "path": "install.sh", "line": 89, "end_line": 100 }] },
+      "sources": [{ "path": "install.sh", "line": 20, "end_line": 45 }, { "path": "install.sh", "line": 90, "end_line": 99 }] },
     { "id": "homebrew", "type": "external", "label": "Homebrew", "sublabel": "jq, node, uv, ffmpeg", "pos": [250, 370], "size": [150, 60],
-      "sources": [{ "path": "requirements.list", "line": 8, "end_line": 11 }, { "path": "install.sh", "line": 48, "end_line": 76 }] },
+      "sources": [{ "path": "requirements.list", "line": 8, "end_line": 11 }, { "path": "install.sh", "line": 47, "end_line": 75 }] },
     { "id": "plugininstall", "type": "backend", "label": "plugins/*/install.sh", "sublabel": "albino + 10 more", "pos": [530, 200], "size": [170, 60],
       "sources": [{ "path": "plugins/albino/install.sh", "line": 32, "end_line": 146 }, { "path": "scripts/install-lib.sh", "line": 214, "end_line": 227 }] },
     { "id": "thirdparty", "type": "external", "label": "Third-party sources", "sublabel": "Skills CLI, ctx7, uipro", "pos": [530, 370], "size": [170, 60],

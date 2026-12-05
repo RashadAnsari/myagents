@@ -13,6 +13,7 @@ CHECKOUT_DIR="$MYAGENTS_DIR/plugins/unslop/checkout"
 SKILL_DIR="$HOME/.agents/skills/unslop"
 
 # Replaces the copy as a whole, so files the skill dropped upstream go too.
+# shellcheck disable=SC2329 # run through quietly
 copy_skill() {
   mkdir -p "$(dirname "$SKILL_DIR")" \
     && rm -rf "$SKILL_DIR.tmp" \
