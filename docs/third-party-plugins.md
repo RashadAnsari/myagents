@@ -41,7 +41,7 @@ Sign in once per tool, so no API key is stored on disk: run `/mcp` in Claude Cod
 
 [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) by the Google Chrome team, with Microsoft Edge, Mozilla Firefox, and MDN, steers agents away from legacy web patterns and toward current browser APIs, with browser support data from Baseline and lightweight fallbacks. When a task touches the web platform, the agent searches and fetches the matching guide through the `modern-web-guidance` command, which runs locally with `npx`. It ships two skills: `modern-web-guidance` for HTML, CSS, and JavaScript, and `chrome-extensions` for Manifest V3 extensions. It complements albino's `frontend-design` skill and ui-ux-pro-max, which cover how an interface looks; this one covers which platform APIs build it.
 
-The command sends anonymous usage data to Google, such as the search queries the agent writes. To turn it off, add `export DISABLE_TELEMETRY=1` to your shell profile.
+The command sends anonymous usage data to Google, such as the search queries the agent writes, unless `DISABLE_TELEMETRY=1` is set. The installer adds `DISABLE_TELEMETRY=1` to every command in the installed skills, so no usage data is sent and your shell profile stays unchanged.
 
 ### ponytail
 
