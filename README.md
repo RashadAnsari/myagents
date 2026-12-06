@@ -42,15 +42,6 @@ Summary
   ...
 ```
 
-Then try it in any project:
-
-```
-/reviewcrew                       # every reviewer in parallel, report in REVIEW_REPORT.md
-/audit security src/api           # one reviewer, one folder
-/pr-review https://github.com/org/repo/pull/42
-/remember we deploy from the release branch, never from master
-```
-
 To update, run the same install command again.
 
 ---
