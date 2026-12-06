@@ -4,20 +4,40 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Platforms](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Cursor%20%7C%20Codex-555)
 
-**One command to give every AI coding agent you use the same memory, reviewers, and working rules.**
+**One command sets up Claude Code, Cursor, and Codex the same way.**
 
-Coding agents start every session from zero. They forget what your team decided last week, skip the conventions in `AGENTS.md`, guess at library versions, and review code in one generic pass. myagents fixes that across Claude Code, Cursor, and Codex at once:
+Each coding agent keeps its plugins, skills, hooks, MCP servers, and rules in its own place and its own format. Set up one by hand and the others fall behind. Use two at once and they work by different rules.
 
-- **Memory that persists.** Agents look up project decisions and your preferences before they start, and save new ones when they finish. Memory follows the repository across clones and machines.
-- **14 specialist reviewers.** Security, performance, architecture, tests, accessibility, database, dead code, and more. Run all of them in parallel, pick one, or point them at a GitHub pull request.
-- **Rules that stay on.** Research before guessing, the simplest change that works, no filler in answers. Hooks load them at the start of every session and repeat them on every prompt, so they hold up in long conversations.
-- **One install, three tools.** The installer finds the tools you have and sets up each one the way that tool expects. Rerun it to update.
+myagents is one installer for all three. It finds the agents on your Mac, installs the same set of plugins into each one the way that agent expects, and keeps them in step every time you run it again.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/RashadAnsari/myagents/master/install.sh | bash
+```
+
+## What you get
+
+- **The same setup in every agent.** Skills, rules, hooks, and MCP servers land in Claude Code, Cursor, and Codex together, so switching tools changes nothing about how your agent works.
+- **Memory that carries over.** Agents look up project decisions and your preferences before they start, and save new ones when they finish. Memory follows the repository across clones and machines.
+- **Rules that stay on.** Research before guessing, the simplest change that works, answers without filler. Hooks load them at the start of every session and repeat them on every prompt, so they hold up in long conversations.
+- **Plugins picked for you.** Current library docs, design and animation skills, security audits, architecture diagrams, and more, each installed the way its author documents.
+- **Safe to rerun, clean to remove.** Every step can run any number of times. The uninstaller undoes every step on every agent and leaves your own settings alone.
+
+---
+
+## Contents
+
+- [Quick start](#quick-start)
+- [What gets installed](#what-gets-installed)
+- [How it fits together](#how-it-fits-together)
+- [Installing, updating, and uninstalling](#installing-updating-and-uninstalling)
+- [Contributing](#contributing)
+- [License](#license)
 
 ---
 
 ## Quick start
 
-On macOS, run this. It installs any missing tools it needs with Homebrew, and installs Homebrew first if you don't have it:
+On macOS, run the install command. It installs any missing tools it needs with Homebrew, and installs Homebrew first if you don't have it:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/RashadAnsari/myagents/master/install.sh | bash
@@ -42,33 +62,15 @@ Summary
   ...
 ```
 
-To update, run the same install command again.
+Each line tells you the one thing to do next. To update, run the same command again.
 
 ---
 
-## Architecture
-
-![myagents architecture](docs/architecture.png)
-
-The diagram is generated with [archify](docs/third-party-plugins.md#archify) from [docs/architecture.json](docs/architecture.json). Run `make diagram` to render and export it again.
-
----
-
-## Contents
-
-- [Architecture](#architecture)
-- [Plugins](#plugins)
-- [Installing, updating, and uninstalling](#installing-updating-and-uninstalling)
-- [Contributing](#contributing)
-- [License](#license)
-
----
-
-## Plugins
+## What gets installed
 
 ### albino
 
-The main plugin: review agents, workflow skills such as `/reviewcrew`, `/pr-review`, and `/commit-pr`, always-on knowledge skills, session hooks, and rules. See the [albino README](plugins/albino/README.md) for the full list and how each piece works on Claude Code, Cursor, and Codex.
+The plugin built in this repository. It holds the working rules and the hooks that keep them loaded, always-on skills such as `research-first` and `dev-conventions`, and everyday workflows such as `/commit` and `/commit-pr`, with code review on demand. See the [albino README](plugins/albino/README.md) for every piece and how it works on each agent.
 
 ### Third-party plugins
 
@@ -78,9 +80,17 @@ Every plugin works in Claude Code, Cursor, and Codex. In Codex, plugins with hoo
 
 ---
 
+## How it fits together
+
+![myagents architecture](docs/architecture.png)
+
+The diagram is generated with [archify](docs/third-party-plugins.md#archify) from [docs/architecture.json](docs/architecture.json). Run `make diagram` to render and export it again.
+
+---
+
 ## Installing, updating, and uninstalling
 
-**Installing.** Run the command from [Quick start](#quick-start). The installer downloads this repository to `~/.myagents`, installs any missing tools from [`requirements.list`](requirements.list) with Homebrew (installing Homebrew first if needed, which may ask for your password), then sets up every plugin in each of Claude Code, Cursor, and Codex that it finds. Tools you already have are left alone. `git` and `python3` come with the Xcode Command Line Tools (`xcode-select --install`).
+**Installing.** The installer downloads this repository to `~/.myagents`, installs any missing tools from [`requirements.list`](requirements.list) with Homebrew (installing Homebrew first if needed, which may ask for your password), then sets up every plugin in each of Claude Code, Cursor, and Codex that it finds. Tools you already have are left alone. `git` and `python3` come with the Xcode Command Line Tools (`xcode-select --install`).
 
 Each line of the output says what to do next, such as restarting a tool, signing in to Context7, or running `/hooks` once in Codex to trust the hooks.
 
