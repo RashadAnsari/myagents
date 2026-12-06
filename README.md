@@ -72,7 +72,7 @@ The main plugin: review agents, workflow skills such as `/reviewcrew`, `/pr-revi
 
 ### Third-party plugins
 
-myagents also installs ten plugins and skills from other repositories: agent-memory (memory across sessions), archify (architecture diagrams), brag (launch videos), context7 (current library docs), emil-skills (animation and interface polish), modern-web-guidance (modern browser APIs), ponytail (shortest working solution), security-audit (multi-agent security audit), ui-ux-pro-max (design database), and unslop (fixing AI-looking UI). See [docs/third-party-plugins.md](docs/third-party-plugins.md) for what each one does and what it needs.
+myagents also installs plugins and skills from other repositories. See [docs/third-party-plugins.md](docs/third-party-plugins.md) for the list, what each one does, and what it needs.
 
 Every plugin works in Claude Code, Cursor, and Codex. In Codex, plugins with hooks (agent-memory, albino, ponytail) start working after you run `/hooks` once to trust them.
 
