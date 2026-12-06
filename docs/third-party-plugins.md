@@ -1,7 +1,8 @@
 # Third-party plugins
 
-myagents installs these plugins and skills from other authors alongside its own. Each is installed the way its own README documents, and updated every time you rerun the installer. See the [README](../README.md) for installing and uninstalling.
+myagents installs these plugins and skills from other repositories alongside its own. Each is installed the way its own README documents, and updated every time you rerun the installer. See the [README](../README.md) for installing and uninstalling.
 
+- [agent-memory](#agent-memory)
 - [archify](#archify)
 - [brag](#brag)
 - [context7](#context7)
@@ -14,6 +15,12 @@ myagents installs these plugins and skills from other authors alongside its own.
 - [Platform support](#platform-support)
 
 ---
+
+### agent-memory
+
+[agent-memory](https://github.com/RashadAnsari/agent-memory) gives agents memory that persists across sessions. They look up project decisions and your preferences before they start, and save new ones when they finish, telling you each one in the chat. Project memory follows the repository across clones and machines; user memory applies to every project. It adds `/remember`, `/forget`, and `/enrich`, which mines recent pull requests for decisions and conventions. The albino reviewers and `/reviewcrew`, `/audit`, and `/pr-review` read from it before they review.
+
+Memory is stored in `~/.agent-memory/memory.sqlite`, and uninstalling keeps it.
 
 ### archify
 
@@ -71,6 +78,7 @@ It can also render a short video of the screen changing. That needs Playwright i
 
 | | Claude Code | Cursor | Codex |
 |---|:---:|:---:|:---:|
+| agent-memory | ✓ | ✓ | ✓ after `/hooks` |
 | archify | ✓ | ✓ | ✓ |
 | brag | ✓ | ✓ | ✓ |
 | context7 | ✓ | ✓ | ✓ |
