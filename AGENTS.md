@@ -35,6 +35,8 @@ The skill currently injected:
 
 It is mandatory and always active. Additional skills are available in `plugins/albino/skills/` but are opt-in and not injected automatically.
 
+The hook's Cursor output matches `session-start.mdc` word for word. For Claude Code and Codex, its subagent section leaves out the line telling subagents to read `AGENTS.md`, since both load `AGENTS.md` into every subagent; Cursor subagents start with a clean context, so they still get it. Do not add that line to agent files or skill spawn prompts.
+
 **When a new skill is added to `plugins/albino/skills/`, ask the user:**
 
 > "A new skill `<name>` was added. Do you want it included in the agent reminder so it is enforced on every task?"
@@ -166,6 +168,5 @@ This runs plugin validation. If any step fails, fix the issue and re-run until `
 ## General Rules
 
 - Read this file before doing anything in this repository.
-- When spawning subagents, instruct each one to read `AGENTS.md` itself before acting.
 - Never write decorative section separator comments such as `# ── function_name ──`. Use plain comments or no comment at all.
 - Never use the em dash character in any output, file, or generated content. Use a colon, comma, or period instead. This applies to all text: prose, comments, docstrings, strings in code, documentation, and agent prompts.

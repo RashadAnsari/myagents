@@ -2,24 +2,16 @@
 name: reviewcrew
 disable-model-invocation: true
 description: 'Run a full codebase audit: spawns all specialist reviewers in parallel and writes a consolidated report to REVIEW_REPORT.md'
-allowed-tools: [Agent, Read, Write, Glob, Grep, mcp__plugin_agent-memory_agent-memory__project_search, mcp__plugin_agent-memory_agent-memory__user_search]
+allowed-tools: [Agent, Read, Write, Glob, Grep]
 ---
 
 # Review Crew
 
 Spawn all specialist review agents in parallel, collect their findings, and write a single consolidated report to `REVIEW_REPORT.md` in the project root.
 
-## Step 1: Load Memory
+## Step 1: Spawn All Reviewers in Parallel
 
-Before spawning any reviewer, call project_search and user_search with relevant terms to load project conventions and user preferences. Use findings to inform how you brief each reviewer and to flag known gotchas or decisions that are relevant to the review. Skip this when those tools are not available (they come from the agent-memory plugin).
-
-## Step 2: Spawn All Reviewers in Parallel
-
-Spawn all of the following agents simultaneously. Do not wait for one to finish before starting the next. Each agent prompt MUST begin with:
-
-```
-MANDATORY: Read AGENTS.md and follow its rules before doing anything.
-```
+Spawn all of the following agents simultaneously. Do not wait for one to finish before starting the next.
 
 Agents to spawn in parallel:
 
@@ -38,17 +30,17 @@ Agents to spawn in parallel:
 13. **i18n-reviewer**: hardcoded strings, date/number formatting, pluralization, RTL, locale handling
 14. **unused-code-reviewer**: unused code, tests, CI, infrastructure, containers, scripts, schema, config, docs, and assets
 
-## Step 3: Collect All Results
+## Step 2: Collect All Results
 
 Wait for all agents to complete. Collect every finding from every agent. Do not discard or summarize findings: preserve the full output of each reviewer.
 
-## Step 4: Write Consolidated Report
+## Step 3: Write Consolidated Report
 
 Write the full consolidated report to `REVIEW_REPORT.md` in the project root, structured as follows:
 
 1. A `# Codebase Review Report` title with a `Generated: <current date and time>` line.
-2. A `## Summary` section containing a severity table with columns `Review Area | Critical | High | Medium | Low`: one row per reviewer in the Step 2 order, then a bold **Total** row. Add this note above the table: "Each row reflects the count from that reviewer's own output. Cross-reviewer duplicates are not merged."
-3. One section per reviewer, in the Step 2 order, separated by `---` rules:
+2. A `## Summary` section containing a severity table with columns `Review Area | Critical | High | Medium | Low`: one row per reviewer in the Step 1 order, then a bold **Total** row. Add this note above the table: "Each row reflects the count from that reviewer's own output. Cross-reviewer duplicates are not merged."
+3. One section per reviewer, in the Step 1 order, separated by `---` rules:
 
 ```markdown
 ## <Review Area> Review

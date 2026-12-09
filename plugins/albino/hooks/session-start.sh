@@ -21,12 +21,15 @@ COMMUNICATION RULES (non-negotiable):
 - Every sentence must carry information the user does not already have. Delete the rest rather than rephrasing it.
 
 DURING EVERY TASK, apply this skill (loaded in full in step 2 above):
-- dev-conventions: Never guess: research docs, source, and specs before answering or implementing anything non-trivial, and use the latest stable version of every library or dependency. Think before coding, simplicity first, eliminate duplication, surgical changes, project conventions for localization, UI, validation, and data alignment, define verifiable success criteria.
+- dev-conventions: Never guess: research docs, source, and specs before answering or implementing anything non-trivial, and use the latest stable version of every library or dependency. Think before coding, simplicity first, eliminate duplication, surgical changes, project conventions for localization, UI, validation, and data alignment, define verifiable success criteria."
+
+# Claude Code and Codex load AGENTS.md into every subagent. Cursor subagents
+# start with a clean context, so there the parent passes the AGENTS.md line on.
+if [ "${PLATFORM:-}" = "cursor" ]; then
+  REMINDER="$REMINDER
 
 WHEN SPAWNING SUBAGENTS:
 Begin every spawn prompt with: \"MANDATORY: Read AGENTS.md and follow its rules before doing anything.\" Then include the BEFORE and COMMUNICATION sections. If a subagent can spawn agents itself, tell it to apply this same section to its spawns."
-
-if [ "${PLATFORM:-}" = "cursor" ]; then
   # NOTE: Cursor sessionStart additional_context injection is currently broken.
   # The hook runs and output is accepted, but context never reaches the agent window.
   # As a workaround, the same context is delivered via rules/session-start.mdc (alwaysApply: true).
@@ -35,6 +38,10 @@ if [ "${PLATFORM:-}" = "cursor" ]; then
   # https://forum.cursor.com/t/sessionstart-hook-output-is-accepted-and-merged-but-the-injected-context-does-not-reach-agent-window/157141
   jq -n --arg ctx "$REMINDER" '{ additional_context: $ctx }'
 else
+  REMINDER="$REMINDER
+
+WHEN SPAWNING SUBAGENTS:
+Include the BEFORE and COMMUNICATION sections in every spawn prompt. If a subagent can spawn agents itself, tell it to apply this same section to its spawns."
   # Claude Code and Codex share this SessionStart output schema.
   jq -n --arg ctx "$REMINDER" '{
     hookSpecificOutput: {

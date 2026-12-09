@@ -2,7 +2,7 @@
 name: albino-audit
 description: 'Run a single specialist reviewer of your choice against the codebase: pick one review agent (security, performance, unused code, and so on), optionally scope it to a path, and get its findings in the terminal'
 argument-hint: '[reviewer-name] [path]'
-allowed-tools: [Agent, Read, Glob, Grep, mcp__plugin_agent-memory_agent-memory__project_search, mcp__plugin_agent-memory_agent-memory__user_search]
+allowed-tools: [Agent, Read, Glob, Grep]
 ---
 
 # Audit
@@ -42,27 +42,15 @@ If `$ARGUMENTS` is empty, or the first word matches no reviewer, print the table
 
 If the request names a review angle no reviewer covers (for example Terraform blast radius or GraphQL schema compatibility), say so, then offer to spawn a purpose-built reviewer for it with the same output contract.
 
-## Step 2: Load Memory
+## Step 2: Spawn the Reviewer
 
-Call project_search and user_search with terms specific to the chosen reviewer's domain and the path being reviewed. Use the results to brief the reviewer on active conventions, past decisions, and known gotchas. Skip this when those tools are not available (they come from the agent-memory plugin).
-
-## Step 3: Spawn the Reviewer
-
-Spawn the matching agent once. Its prompt MUST begin with:
-
-```
-MANDATORY: Read AGENTS.md and follow its rules before doing anything.
-```
-
-Then give it:
+Spawn the matching agent once, and give it:
 - The review scope: the resolved path, or the project root when none was given
-- The memory context from Step 2, as a compact list of conventions, decisions, and gotchas to apply
-- The instruction to call project_search and user_search itself with terms specific to the files it is about to read
 - The instruction to use its own output format, grouped by severity
 
 Reviewers start with fresh context and cannot see this conversation, so everything above must be in the prompt.
 
-## Step 4: Report
+## Step 3: Report
 
 Print the reviewer's findings in the terminal, in full and grouped by severity. Do not summarize, truncate, or reorder them, and do not add findings the reviewer did not report.
 

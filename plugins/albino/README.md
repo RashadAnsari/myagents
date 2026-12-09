@@ -11,7 +11,7 @@ Skills you run by name. They replaced the old slash commands, which all three to
 | `/reviewcrew` | Runs every review agent in parallel and writes a consolidated `REVIEW_REPORT.md` |
 | `/reportloop` | Walks through `REVIEW_REPORT.md` one issue at a time, by severity: explains it, then fixes or skips it |
 | `/albino-audit [reviewer] [path]` | Runs one reviewer of your choice, optionally on one path, and prints its findings |
-| `/pr-review <url>` | Reviews a GitHub pull request: picks the reviewers that fit the changed files, loads memory, checks ripple effects, lets you choose which findings to post, and submits the review with `gh` |
+| `/pr-review <url>` | Reviews a GitHub pull request: picks the reviewers that fit the changed files, checks ripple effects, lets you choose which findings to post, and submits the review with `gh` |
 | `/commit` | Stages all changes and writes a commit message in the project's existing style |
 | `/commit-pr` | Squashes the branch into one commit and opens or updates its pull request, creating a branch first when you are on `main` or `master` |
 
