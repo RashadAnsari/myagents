@@ -134,7 +134,7 @@ If it changed, edit `docs/architecture.json` following the archify skill (keep e
 make diagram
 ```
 
-This validates and renders the diagram into `.archify/` (gitignored) and exports `docs/architecture.png`. Commit both `docs/architecture.json` and `docs/architecture.png`. Archify has no export command, so `scripts/export-diagram-png.mjs` clicks the viewer's Export > PNG in headless Chrome; set `CHROME` if Chrome is not in `/Applications`, and `ARCHIFY` if the skill is not in `~/.agents/skills/archify`.
+This validates and renders the diagram into `.archify/` (gitignored) and exports `docs/architecture.png`. Commit both `docs/architecture.json` and `docs/architecture.png`. Archify has no export command, so `scripts/export-diagram-png.mjs` clicks the viewer's Export > PNG in headless Chrome; set `CHROME` if Chrome is not in `/Applications`, and `ARCHIFY` if the skill is in neither `~/.claude/skills/archify` nor `~/.agents/skills/archify` (the newer of the two is used).
 
 ---
 

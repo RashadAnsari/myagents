@@ -240,8 +240,8 @@ _skills_cli_remove() {
 }
 
 # Installs or updates a skill with the Skills CLI for every detected tool. The
-# CLI keeps the skill in ~/.agents/skills, which Cursor and Codex read, and links
-# it into ~/.claude/skills for Claude Code. Extra arguments are passed to
+# CLI writes ~/.agents/skills (Cursor, Codex) only when one of them is detected,
+# and ~/.claude/skills only when Claude Code is. Extra arguments are passed to
 # `skills add`, for flags a skill's own install command uses, such as --copy.
 # Rerunning reinstalls the latest version. Install telemetry is turned off.
 skills_cli_skill() {
