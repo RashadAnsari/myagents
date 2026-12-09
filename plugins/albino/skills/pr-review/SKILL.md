@@ -3,7 +3,6 @@ name: pr-review
 disable-model-invocation: true
 description: 'Review a GitHub pull request: analyzes changed files to select relevant reviewers, loads project conventions, runs reviewers in parallel, lets the user pick which findings to post, then submits the review on behalf of the user via gh CLI'
 argument-hint: '[github-pr-url]'
-allowed-tools: [Agent, Bash, Read, Write, Glob, Grep, AskUserQuestion]
 ---
 
 MANDATORY: Load the humanizer skill (`albino:humanizer`) now and keep all its rules active for the entire session. Every piece of text you write or post, including comment bodies, the review body, and any output to the user, must pass the humanizer check before it leaves your context.

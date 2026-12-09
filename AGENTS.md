@@ -82,11 +82,11 @@ Codex ships plugin hooks as untrusted. They are registered and enabled but do no
 
 The albino plugin has no `commands/` folder. Every workflow the user runs by name (`commit`, `pr-review`, `audit`, and the rest) is a skill in `plugins/albino/skills/<name>/SKILL.md`, and all three platforms load it from there:
 
-- Claude Code merged custom commands into skills: a skill creates the same `/albino:<name>` command and takes `$ARGUMENTS`, `argument-hint`, `allowed-tools`, and inline shell expansion (`` !`cmd` ``).
+- Claude Code merged custom commands into skills: a skill creates the same `/albino:<name>` command and takes `$ARGUMENTS`, `argument-hint`, and inline shell expansion (`` !`cmd` ``).
 - Cursor runs a skill with `/<name>`. Its `/migrate-to-skills` turns commands into skills the same way.
 - Codex deprecated custom prompts in favor of skills and loads plugin skills through `"skills": "./skills/"` in its manifest. Run one with `$<name>` or `/skills`.
 
-Do not add a `commands/` folder or a command generator back. Write every new workflow as a skill with `name` matching its folder.
+Do not add a `commands/` folder or a command generator back. Write every new workflow as a skill with `name` matching its folder. No skill sets `allowed-tools`: tool permissions stay with the user's own settings and prompts.
 
 Only Claude Code fills in `$ARGUMENTS` and runs `` !`cmd` `` lines. A skill that uses `$ARGUMENTS` must say, right after its first use, to take the value from the user's message when the placeholder is not filled in, and a skill that uses `` !`cmd` `` must tell the agent to run the commands itself when they are not expanded.
 

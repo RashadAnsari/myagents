@@ -2,7 +2,6 @@
 name: albino-audit
 description: 'Run a single specialist reviewer of your choice against the codebase: pick one review agent (security, performance, unused code, and so on), optionally scope it to a path, and get its findings in the terminal'
 argument-hint: '[reviewer-name] [path]'
-allowed-tools: [Agent, Read, Glob, Grep]
 ---
 
 # Audit
