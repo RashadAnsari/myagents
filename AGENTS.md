@@ -12,7 +12,7 @@ Rules for all agents and subagents working in this repository.
 
 **`plugins/albino/skills/pr-review/SKILL.md`**: add the new agent to the predefined reviewer list in Step 6 ("Select Relevant Reviewers"), including the detection rule that determines when it should be included based on changed file types or paths. If the agent is always relevant regardless of file type, add it to the "Always include" list.
 
-**`plugins/albino/skills/audit/SKILL.md`**: add the new agent as a row in the reviewer table in Step 1, with its short name, what it covers, and any aliases the user might type for it.
+**`plugins/albino/skills/albino-audit/SKILL.md`**: add the new agent as a row in the reviewer table in Step 1, with its short name, what it covers, and any aliases the user might type for it.
 
 **Failure to update all three files when adding a review agent is a violation of this rule.**
 
@@ -29,12 +29,11 @@ The mandatory skill list is injected once at session start via two mechanisms th
 - `plugins/albino/hooks/session-start.sh`: runs on Claude Code (`SessionStart` hook), Cursor (`sessionStart` hook), and Codex (`SessionStart` hook). Claude Code and Codex share one output schema, so both use the same branch. The Cursor branch is currently a no-op due to a platform bug where `additional_context` is silently dropped. Keep the hook in place for when Cursor fixes it.
 - `plugins/albino/rules/session-start.mdc`: active workaround for Cursor. Cursor loads it as an `alwaysApply` rule from the plugin's default `rules/` folder. This is the mechanism that actually delivers context to Cursor agents today.
 
-The skills currently injected:
+The skill currently injected:
 
 - `dev-conventions`
-- `research-first`
 
-These skills are mandatory and always active. Additional skills are available in `plugins/albino/skills/` but are opt-in and not injected automatically.
+It is mandatory and always active. Additional skills are available in `plugins/albino/skills/` but are opt-in and not injected automatically.
 
 **When a new skill is added to `plugins/albino/skills/`, ask the user:**
 
@@ -89,7 +88,7 @@ Do not add a `commands/` folder or a command generator back. Write every new wor
 
 Only Claude Code fills in `$ARGUMENTS` and runs `` !`cmd` `` lines. A skill that uses `$ARGUMENTS` must say, right after its first use, to take the value from the user's message when the placeholder is not filled in, and a skill that uses `` !`cmd` `` must tell the agent to run the commands itself when they are not expanded.
 
-Every skill with side effects or a high cost (`commit`, `commit-pr`, `pr-review`, `reviewcrew`, `statusline`) runs only when the user asks for it by name. It sets `disable-model-invocation: true` in `SKILL.md`, which Claude Code and Cursor read, and has an `agents/openai.yaml` with `policy: allow_implicit_invocation: false`, since Codex ignores that field. Give every new skill of that kind both. In Claude Code the model cannot see such a skill at all, so the user must type its `/` command. Cursor has had a bug where plugin skills with the flag vanish from the `/` menu (forum.cursor.com, March 2026); if they do, that is the cause.
+Every skill with side effects or a high cost (`commit`, `commit-pr`, `pr-review`, `reviewcrew`) runs only when the user asks for it by name. It sets `disable-model-invocation: true` in `SKILL.md`, which Claude Code and Cursor read, and has an `agents/openai.yaml` with `policy: allow_implicit_invocation: false`, since Codex ignores that field. Give every new skill of that kind both. In Claude Code the model cannot see such a skill at all, so the user must type its `/` command. Cursor has had a bug where plugin skills with the flag vanish from the `/` menu (forum.cursor.com, March 2026); if they do, that is the cause.
 
 ---
 

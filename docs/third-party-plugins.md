@@ -7,6 +7,7 @@ myagents installs these plugins and skills from other repositories alongside its
 - [brag](#brag)
 - [context7](#context7)
 - [emil-skills](#emil-skills)
+- [frontend-design](#frontend-design)
 - [modern-web-guidance](#modern-web-guidance)
 - [ponytail](#ponytail)
 - [security-audit](#security-audit)
@@ -18,7 +19,7 @@ myagents installs these plugins and skills from other repositories alongside its
 
 ### agent-memory
 
-[agent-memory](https://github.com/RashadAnsari/agent-memory) gives agents memory that persists across sessions. They look up project decisions and your preferences before they start, and save new ones when they finish, telling you each one in the chat. Project memory follows the repository across clones and machines; user memory applies to every project. It adds `/remember`, `/forget`, and `/enrich`, which mines recent pull requests for decisions and conventions. The albino reviewers and `/reviewcrew`, `/audit`, and `/pr-review` read from it before they review.
+[agent-memory](https://github.com/RashadAnsari/agent-memory) gives agents memory that persists across sessions. They look up project decisions and your preferences before they start, and save new ones when they finish, telling you each one in the chat. Project memory follows the repository across clones and machines; user memory applies to every project. It adds `/remember`, `/forget`, and `/enrich`, which mines recent pull requests for decisions and conventions. The albino reviewers and `/reviewcrew`, `/albino-audit`, and `/pr-review` read from it before they review.
 
 Memory is stored in `~/.agent-memory/memory.sqlite`, and uninstalling keeps it.
 
@@ -36,17 +37,23 @@ It needs Node.js 22 or later and FFmpeg, which the installer adds from `requirem
 
 ### context7
 
-[Context7](https://github.com/upstash/context7) by Upstash gives agents current, version-specific documentation for libraries and frameworks, pulled from their source repositories, so they stop guessing at APIs that changed after their training data. It pairs with albino's `research-first` skill, which tells agents to check the docs before answering; Context7 is where they read them. Ask a library question and it resolves the library, then fetches the relevant docs.
+[Context7](https://github.com/upstash/context7) by Upstash gives agents current, version-specific documentation for libraries and frameworks, pulled from their source repositories, so they stop guessing at APIs that changed after their training data. It pairs with albino's `dev-conventions` skill, which tells agents to check the docs before answering; Context7 is where they read them. Ask a library question and it resolves the library, then fetches the relevant docs.
 
 Sign in once per tool, so no API key is stored on disk: run `/mcp` in Claude Code, sign in when Cursor asks, or run `codex mcp login context7`.
 
 ### emil-skills
 
-[Emil Kowalski's skills](https://github.com/emilkowalski/skills) teach agents the small interface details they tend to get wrong: the right easing and duration for an animation, a soft shadow instead of a hard border, motion that does not drop frames. They draw on his work at Vercel and Linear. The set covers building, reviewing, and auditing animations (`animate`, `animate-expo`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `animation-performance`, `animation-vocabulary`), general design (`emil-design-eng`, `apple-design`, `mobile-native`, `break-ui`, `prototype`, `pick-ui-library`), Swift (`write-swift`), and his Sonner toast library (`ask-sonner`). They complement albino's `frontend-design` skill, which sets a visual direction, and ui-ux-pro-max, which supplies styles and palettes; these focus on motion and polish.
+[Emil Kowalski's skills](https://github.com/emilkowalski/skills) teach agents the small interface details they tend to get wrong: the right easing and duration for an animation, a soft shadow instead of a hard border, motion that does not drop frames. They draw on his work at Vercel and Linear. The set covers building, reviewing, and auditing animations (`animate`, `animate-expo`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `animation-performance`, `animation-vocabulary`), general design (`emil-design-eng`, `apple-design`, `mobile-native`, `break-ui`, `prototype`, `pick-ui-library`), Swift (`write-swift`), and his Sonner toast library (`ask-sonner`). They complement `frontend-design`, which sets a visual direction, and ui-ux-pro-max, which supplies styles and palettes; these focus on motion and polish.
+
+### frontend-design
+
+[frontend-design](https://github.com/anthropics/skills/tree/main/skills/frontend-design) by Anthropic steers agents away from templated, generic-looking interfaces. Before building, the agent pins down the subject, audience, and job of the design, then commits to a deliberate palette, typography, and layout drawn from that subject. It activates on its own when you build new UI or reshape an existing one.
+
+Anthropic documents it only as a Claude Code plugin, so the installer adds it with the Skills CLI for all three tools.
 
 ### modern-web-guidance
 
-[Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) by the Google Chrome team, with Microsoft Edge, Mozilla Firefox, and MDN, steers agents away from legacy web patterns and toward current browser APIs, with browser support data from Baseline and lightweight fallbacks. When a task touches the web platform, the agent searches and fetches the matching guide through the `modern-web-guidance` command, which runs locally with `npx`. It ships two skills: `modern-web-guidance` for HTML, CSS, and JavaScript, and `chrome-extensions` for Manifest V3 extensions. It complements albino's `frontend-design` skill and ui-ux-pro-max, which cover how an interface looks; this one covers which platform APIs build it.
+[Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) by the Google Chrome team, with Microsoft Edge, Mozilla Firefox, and MDN, steers agents away from legacy web patterns and toward current browser APIs, with browser support data from Baseline and lightweight fallbacks. When a task touches the web platform, the agent searches and fetches the matching guide through the `modern-web-guidance` command, which runs locally with `npx`. It ships two skills: `modern-web-guidance` for HTML, CSS, and JavaScript, and `chrome-extensions` for Manifest V3 extensions. It complements `frontend-design` and ui-ux-pro-max, which cover how an interface looks; this one covers which platform APIs build it.
 
 The command sends anonymous usage data to Google, such as the search queries the agent writes, unless `DISABLE_TELEMETRY=1` is set. The installer adds `DISABLE_TELEMETRY=1` to every command in the installed skills, so no usage data is sent and your shell profile stays unchanged.
 
@@ -62,7 +69,7 @@ Building or running the audited code needs an OS-level sandbox; without one, the
 
 ### ui-ux-pro-max
 
-[UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) by nextlevelbuilder gives agents a searchable local design database: 79 styles, 192 product palettes, 74 font pairings, 119 UX guidelines, 25 chart types, and guidance for 22 stacks, from React and SwiftUI to Flutter and Tailwind. It activates on its own when you build, review, or fix an interface, and can generate a design system for your product. It overlaps with albino's `frontend-design` skill, which sets a visual direction; this one supplies the concrete styles, palettes, and stack rules.
+[UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) by nextlevelbuilder gives agents a searchable local design database: 79 styles, 192 product palettes, 74 font pairings, 119 UX guidelines, 25 chart types, and guidance for 22 stacks, from React and SwiftUI to Flutter and Tailwind. It activates on its own when you build, review, or fix an interface, and can generate a design system for your product. It overlaps with `frontend-design`, which sets a visual direction; this one supplies the concrete styles, palettes, and stack rules.
 
 It ships seven skills: `ui-ux-pro-max`, `design`, `design-system`, `ui-styling` (shadcn/ui and Tailwind), `brand`, `banner-design`, and `slides`.
 
@@ -83,6 +90,7 @@ It can also render a short video of the screen changing. That needs Playwright i
 | brag | ✓ | ✓ | ✓ |
 | context7 | ✓ | ✓ | ✓ |
 | emil-skills | ✓ | ✓ | ✓ |
+| frontend-design | ✓ | ✓ | ✓ |
 | modern-web-guidance | ✓ | ✓ | ✓ |
 | ponytail | ✓ | ✓ | ✓ after `/hooks` |
 | security-audit | ✓ | ✓ | ✓ |

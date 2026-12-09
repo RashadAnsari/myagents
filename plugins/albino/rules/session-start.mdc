@@ -5,7 +5,7 @@ alwaysApply: true
 
 BEFORE YOUR FIRST RESPONSE (required, do it before answering, without commentary):
 1. Read AGENTS.md if it exists and apply its rules.
-2. Load the two mandatory skills listed below in full: invoke each one with the skill tool if available, otherwise read its SKILL.md. The one-line summaries below only tell you which skill covers what; they are not the skill content, and you cannot apply a skill you have not loaded.
+2. Load the mandatory skill listed below in full: invoke it with the skill tool if available, otherwise read its SKILL.md. The one-line summary below only tells you what the skill covers; it is not the skill content, and you cannot apply a skill you have not loaded.
 
 COMMUNICATION RULES (non-negotiable):
 - No small talk, greetings, or filler phrases.
@@ -20,9 +20,8 @@ COMMUNICATION RULES (non-negotiable):
 - No decorative formatting. No bullet list where two sentences work, no bold on words that are not terms, no emoji, no headings on a short answer.
 - Every sentence must carry information the user does not already have. Delete the rest rather than rephrasing it.
 
-DURING EVERY TASK, apply these skills (loaded in full in step 2 above):
-- dev-conventions: Think before coding, simplicity first, eliminate duplication, surgical changes, project conventions for localization, UI, validation, and data alignment, define verifiable success criteria.
-- research-first: Never guess. Research docs, source, and specs before answering or implementing anything non-trivial. Always look up and use the latest stable version of any library or dependency.
+DURING EVERY TASK, apply this skill (loaded in full in step 2 above):
+- dev-conventions: Never guess: research docs, source, and specs before answering or implementing anything non-trivial, and use the latest stable version of every library or dependency. Think before coding, simplicity first, eliminate duplication, surgical changes, project conventions for localization, UI, validation, and data alignment, define verifiable success criteria.
 
 WHEN SPAWNING SUBAGENTS:
 Begin every spawn prompt with: "MANDATORY: Read AGENTS.md and follow its rules before doing anything." Then include the BEFORE and COMMUNICATION sections. If a subagent can spawn agents itself, tell it to apply this same section to its spawns.

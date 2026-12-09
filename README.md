@@ -70,7 +70,7 @@ Each line tells you the one thing to do next. To update, run the same command ag
 
 ### albino
 
-The plugin built in this repository. It holds the working rules and the hooks that keep them loaded, always-on skills such as `research-first` and `dev-conventions`, and everyday workflows such as `/commit` and `/commit-pr`, with code review on demand. See the [albino README](plugins/albino/README.md) for every piece and how it works on each agent.
+The plugin built in this repository. It holds the working rules and the hooks that keep them loaded, the always-on `dev-conventions` skill, and everyday workflows such as `/commit` and `/commit-pr`, with code review on demand. See the [albino README](plugins/albino/README.md) for every piece and how it works on each agent.
 
 ### Third-party plugins
 

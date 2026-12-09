@@ -10,17 +10,16 @@ Skills you run by name. They replaced the old slash commands, which all three to
 |---------|--------------|
 | `/reviewcrew` | Runs every review agent in parallel and writes a consolidated `REVIEW_REPORT.md` |
 | `/reportloop` | Walks through `REVIEW_REPORT.md` one issue at a time, by severity: explains it, then fixes or skips it |
-| `/audit [reviewer] [path]` | Runs one reviewer of your choice, optionally on one path, and prints its findings |
+| `/albino-audit [reviewer] [path]` | Runs one reviewer of your choice, optionally on one path, and prints its findings |
 | `/pr-review <url>` | Reviews a GitHub pull request: picks the reviewers that fit the changed files, loads memory, checks ripple effects, lets you choose which findings to post, and submits the review with `gh` |
 | `/commit` | Stages all changes and writes a commit message in the project's existing style |
 | `/commit-pr` | Squashes the branch into one commit and opens or updates its pull request, creating a branch first when you are on `main` or `master` |
-| `/statusline` | Sets the Claude Code status line: folder, git branch and dirty state, model, context usage, and time |
 
-Run one with `/<name>` in Claude Code (or `/albino:<name>` when another plugin uses the same name) and Cursor, and with `$<name>` or `/skills` in Codex. Claude Code fills in the arguments after the name; Cursor and Codex do not pass arguments to skills, so give the subject in the same message instead. `commit`, `commit-pr`, `pr-review`, `reviewcrew`, and `statusline` run only when you type them, never on the agent's own initiative.
+Run one with `/<name>` in Claude Code (or `/albino:<name>` when another plugin uses the same name) and Cursor, and with `$<name>` or `/skills` in Codex. Claude Code fills in the arguments after the name; Cursor and Codex do not pass arguments to skills, so give the subject in the same message instead. `commit`, `commit-pr`, `pr-review`, and `reviewcrew` run only when you type them, never on the agent's own initiative.
 
 ## Review agents
 
-Used by `/reviewcrew`, `/audit`, and `/pr-review`, or on their own.
+Used by `/reviewcrew`, `/albino-audit`, and `/pr-review`, or on their own.
 
 | Agent | Looks for |
 |-------|-----------|
@@ -41,18 +40,16 @@ Used by `/reviewcrew`, `/audit`, and `/pr-review`, or on their own.
 
 ## Knowledge skills
 
-Two skills are always on. The session-start hook tells the agent to load each one in full before its first answer.
+One skill is always on. The session-start hook tells the agent to load it in full before its first answer.
 
 | Skill | What it enforces |
 |-------|------------------|
-| `dev-conventions` | Think before coding, the simplest change that works, no duplication, surgical edits, and checkable success criteria |
-| `research-first` | Read the docs and source before answering, and use the latest stable version of every dependency |
+| `dev-conventions` | Read the docs and source before answering, the latest stable version of every dependency, thinking before coding, the simplest change that works, no duplication, surgical edits, and checkable success criteria |
 
 The rest load when a task calls for them:
 
 | Skill | Use it for |
 |-------|------------|
-| `frontend-design` | Distinctive, production-grade interfaces that avoid the generic AI look |
 | `humanizer` | Removing the signs of AI-generated writing from text |
 | `plugin-authoring` | Writing skills and agents that trigger reliably and use few tokens |
 | `eu-ai-act` | EU AI Act risk tiers, obligations, deadlines, and penalties |
@@ -82,7 +79,7 @@ Claude Code and Cursor set `CLAUDE_PLUGIN_ROOT` to the plugin folder. Codex does
 
 | Hook | Runs | What it does |
 |------|------|--------------|
-| `session-start` | Start of every session | Loads the mandatory skills and the communication rules: answer first, be precise, no filler |
+| `session-start` | Start of every session | Loads the mandatory skill and the communication rules: answer first, be precise, no filler |
 | `user-prompt-submit` | Every prompt | Repeats a one-line reminder of those rules, since session-start context fades in long conversations |
 
 ## Rules

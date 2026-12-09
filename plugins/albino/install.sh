@@ -90,6 +90,12 @@ extras = settings.setdefault("extraKnownMarketplaces", {})
 if not isinstance(extras, dict):
     settings["extraKnownMarketplaces"] = extras = {}
 extras[mkt_name] = {"source": {"source": "directory", "path": install_dir}}
+
+# The plugin ships no status line script, so a statusLine that runs one from
+# the plugin folder would run a missing file.
+status = settings.get("statusLine")
+if isinstance(status, dict) and str(status.get("command", "")).startswith(plugin_src + "/"):
+    del settings["statusLine"]
 save(settings_path, settings)
 PY
   then
