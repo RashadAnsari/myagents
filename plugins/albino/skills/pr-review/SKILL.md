@@ -5,7 +5,7 @@ description: 'Review a GitHub pull request: analyzes changed files to select rel
 argument-hint: '[github-pr-url]'
 ---
 
-MANDATORY: Load the humanizer skill (`albino:humanizer`) now and keep all its rules active for the entire session. Every piece of text you write or post, including comment bodies, the review body, and any output to the user, must pass the humanizer check before it leaves your context.
+MANDATORY: Load the humanizer skill (`humanizer`) now and keep all its rules active for the entire session. Every piece of text you write or post, including comment bodies, the review body, and any output to the user, must pass the humanizer check before it leaves your context.
 
 # PR Review
 

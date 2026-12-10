@@ -8,6 +8,7 @@ myagents installs these plugins and skills from other repositories alongside its
 - [context7](#context7)
 - [emil-skills](#emil-skills)
 - [frontend-design](#frontend-design)
+- [humanizer](#humanizer)
 - [modern-web-guidance](#modern-web-guidance)
 - [ponytail](#ponytail)
 - [security-audit](#security-audit)
@@ -51,6 +52,12 @@ Sign in once per tool, so no API key is stored on disk: run `/mcp` in Claude Cod
 
 Anthropic documents it only as a Claude Code plugin, so the installer adds it with the Skills CLI for all three tools.
 
+### humanizer
+
+[Humanizer](https://github.com/blader/humanizer) by blader rewrites AI-sounding text so it reads like a person wrote it, without changing what it says. It is built on Wikipedia's "Signs of AI writing" guide and checks for 26 patterns, such as "not X but Y" lines, one-line closers, and filler run-ups. Run `/humanizer` with the text (`$humanizer` in Codex), or ask the agent to humanize it. albino's `/pr-review` loads it for every comment it writes.
+
+The installer adds it with the Skills CLI for all three tools, the route its README gives for Codex and other agents.
+
 ### modern-web-guidance
 
 [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) by the Google Chrome team, with Microsoft Edge, Mozilla Firefox, and MDN, steers agents away from legacy web patterns and toward current browser APIs, with browser support data from Baseline and lightweight fallbacks. When a task touches the web platform, the agent searches and fetches the matching guide through the `modern-web-guidance` command, which runs locally with `npx`. It ships two skills: `modern-web-guidance` for HTML, CSS, and JavaScript, and `chrome-extensions` for Manifest V3 extensions. It complements `frontend-design` and ui-ux-pro-max, which cover how an interface looks; this one covers which platform APIs build it.
@@ -91,6 +98,7 @@ It can also render a short video of the screen changing. That needs Playwright i
 | context7 | ✓ | ✓ | ✓ |
 | emil-skills | ✓ | ✓ | ✓ |
 | frontend-design | ✓ | ✓ | ✓ |
+| humanizer | ✓ | ✓ | ✓ |
 | modern-web-guidance | ✓ | ✓ | ✓ |
 | ponytail | ✓ | ✓ | ✓ after `/hooks` |
 | security-audit | ✓ | ✓ | ✓ |

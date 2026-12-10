@@ -50,7 +50,6 @@ The rest load when a task calls for them:
 
 | Skill | Use it for |
 |-------|------------|
-| `humanizer` | Removing the signs of AI-generated writing from text |
 | `plugin-authoring` | Writing skills and agents that trigger reliably and use few tokens |
 | `eu-ai-act` | EU AI Act risk tiers, obligations, deadlines, and penalties |
 
