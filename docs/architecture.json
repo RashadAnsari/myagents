@@ -21,7 +21,7 @@
       "sources": [{ "path": "install.sh", "line": 20, "end_line": 45 }, { "path": "install.sh", "line": 90, "end_line": 99 }] },
     { "id": "homebrew", "type": "external", "label": "Homebrew", "sublabel": "jq, node, uv, ffmpeg", "pos": [250, 370], "size": [150, 60],
       "sources": [{ "path": "requirements.list", "line": 8, "end_line": 11 }, { "path": "install.sh", "line": 47, "end_line": 75 }] },
-    { "id": "plugininstall", "type": "backend", "label": "plugins/*/install.sh", "sublabel": "albino + 11 more", "pos": [530, 200], "size": [170, 60],
+    { "id": "plugininstall", "type": "backend", "label": "plugins/*/install.sh", "sublabel": "albino + 12 more", "pos": [530, 200], "size": [170, 60],
       "sources": [{ "path": "plugins/albino/install.sh", "line": 32, "end_line": 146 }, { "path": "scripts/install-lib.sh", "line": 214, "end_line": 227 }] },
     { "id": "thirdparty", "type": "external", "label": "Third-party sources", "sublabel": "Skills CLI, ctx7, uipro", "pos": [530, 370], "size": [170, 60],
       "sources": [{ "path": "plugins/archify/install.sh", "line": 10 }, { "path": "plugins/context7/install.sh", "line": 11, "end_line": 26 }, { "path": "plugins/ui-ux-pro-max/install.sh", "line": 14, "end_line": 30 }] },
@@ -45,6 +45,6 @@
   "cards": [
     { "dot": "cyan", "title": "Install", "items": ["Root scripts only fetch the repo and run each plugins/<name>/install.sh", "Every step is idempotent; uninstall.sh mirrors install.sh"] },
     { "dot": "rose", "title": "albino hooks", "items": ["SessionStart injects mandatory skills and communication rules", "UserPromptSubmit re-injects a short reminder", "Cursor gets the same text from rules/session-start.mdc"] },
-    { "dot": "emerald", "title": "albino content", "items": ["14 review agents, 10 skills, no commands", "Codex: agents generated into $CODEX_HOME", "rules/*.mdc: Cursor reads them, install copies them to ~/.claude/rules and ~/.codex/AGENTS.md"] }
+    { "dot": "emerald", "title": "albino content", "items": ["14 review agents, 9 skills, no commands", "Codex: agents generated into $CODEX_HOME", "rules/*.mdc: Cursor reads them, install copies them to ~/.claude/rules and ~/.codex/AGENTS.md"] }
   ]
 }
