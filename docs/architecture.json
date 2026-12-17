@@ -9,26 +9,26 @@
     "repository": {
       "url": "git@github.com:RashadAnsari/myagents.git",
       "link_mode": "local-only",
-      "revision": "c7aef489d6b638c9746deac8b9ed60cd41fcc6c7"
+      "revision": "40812a54cf8a9346537cb05e6332523539e14f09"
     }
   },
   "components": [
     { "id": "dev", "type": "external", "label": "Developer", "sublabel": "curl | bash", "pos": [40, 200], "size": [120, 60],
-      "sources": [{ "path": "README.md", "line": 23 }] },
+      "sources": [{ "path": "README.md", "line": 14 }] },
     { "id": "github", "type": "cloud", "label": "GitHub repo", "sublabel": "RashadAnsari/myagents", "pos": [250, 40], "size": [150, 60],
       "sources": [{ "path": "install.sh", "line": 5 }] },
     { "id": "rootinstall", "type": "backend", "label": "install.sh", "sublabel": "root installer", "pos": [250, 200], "size": [150, 60],
       "sources": [{ "path": "install.sh", "line": 20, "end_line": 45 }, { "path": "install.sh", "line": 90, "end_line": 99 }] },
     { "id": "homebrew", "type": "external", "label": "Homebrew", "sublabel": "jq, node, uv, ffmpeg", "pos": [250, 370], "size": [150, 60],
       "sources": [{ "path": "requirements.list", "line": 8, "end_line": 11 }, { "path": "install.sh", "line": 47, "end_line": 75 }] },
-    { "id": "plugininstall", "type": "backend", "label": "plugins/*/install.sh", "sublabel": "albino + 12 more", "pos": [530, 200], "size": [170, 60],
-      "sources": [{ "path": "plugins/albino/install.sh", "line": 32, "end_line": 146 }, { "path": "scripts/install-lib.sh", "line": 214, "end_line": 227 }] },
+    { "id": "plugininstall", "type": "backend", "label": "plugins/*/install.sh", "sublabel": "albino + 10 more", "pos": [530, 200], "size": [170, 60],
+      "sources": [{ "path": "plugins/albino/install.sh", "line": 32, "end_line": 152 }, { "path": "scripts/install-lib.sh", "line": 214, "end_line": 227 }] },
     { "id": "thirdparty", "type": "external", "label": "Third-party sources", "sublabel": "Skills CLI, ctx7, uipro", "pos": [530, 370], "size": [170, 60],
       "sources": [{ "path": "plugins/archify/install.sh", "line": 10 }, { "path": "plugins/context7/install.sh", "line": 11, "end_line": 26 }, { "path": "plugins/ui-ux-pro-max/install.sh", "line": 14, "end_line": 30 }] },
     { "id": "hosts", "type": "frontend", "label": "Agent hosts", "sublabel": "Claude Code, Cursor, Codex", "pos": [840, 200], "size": [160, 60],
       "sources": [{ "path": "scripts/install-lib.sh", "line": 54, "end_line": 56 }] },
     { "id": "hooks", "type": "security", "label": "albino hooks", "sublabel": "session, prompt", "pos": [1120, 40], "size": [160, 60],
-      "sources": [{ "path": "plugins/albino/.claude-plugin/plugin.json", "line": 9, "end_line": 32 }, { "path": "plugins/albino/hooks/session-start.sh", "line": 6, "end_line": 46 }] }
+      "sources": [{ "path": "plugins/albino/.claude-plugin/plugin.json", "line": 9, "end_line": 32 }, { "path": "plugins/albino/hooks/session-start.sh", "line": 6, "end_line": 52 }] }
   ],
   "boundaries": [
     { "kind": "region", "label": "plugins/albino", "wraps": ["hooks"] }

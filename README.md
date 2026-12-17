@@ -74,7 +74,7 @@ The plugin built in this repository. It holds the working rules and the hooks th
 
 ### Third-party plugins
 
-myagents also installs plugins and skills from other repositories. See [docs/third-party-plugins.md](docs/third-party-plugins.md) for the list, what each one does, and what it needs.
+myagents also installs plugins and skills from ten other repositories. See [docs/third-party-plugins.md](docs/third-party-plugins.md) for the list, what each one does, and what it needs.
 
 Every plugin works in Claude Code, Cursor, and Codex. In Codex, plugins with hooks (agent-memory, albino, ponytail) start working after you run `/hooks` once to trust them.
 
