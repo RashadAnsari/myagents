@@ -90,7 +90,7 @@ Do not add a `commands/` folder or a command generator back. Write every new wor
 
 Only Claude Code fills in `$ARGUMENTS` and runs `` !`cmd` `` lines. A skill that uses `$ARGUMENTS` must say, right after its first use, to take the value from the user's message when the placeholder is not filled in, and a skill that uses `` !`cmd` `` must tell the agent to run the commands itself when they are not expanded.
 
-Every skill with side effects or a high cost (`commit`, `commit-pr`, `pr-review`, `reviewcrew`) runs only when the user asks for it by name. It sets `disable-model-invocation: true` in `SKILL.md`, which Claude Code and Cursor read, and has an `agents/openai.yaml` with `policy: allow_implicit_invocation: false`, since Codex ignores that field. Give every new skill of that kind both. In Claude Code the model cannot see such a skill at all, so the user must type its `/` command. Cursor has had a bug where plugin skills with the flag vanish from the `/` menu (forum.cursor.com, March 2026); if they do, that is the cause.
+Every skill with side effects or a high cost (`commit`, `commit-pr`, `pr-review`, `reviewcrew`, `reportloop`, `albino-audit`) runs only when the user asks for it by name. It sets `disable-model-invocation: true` in `SKILL.md`, which Claude Code and Cursor read, and has an `agents/openai.yaml` with `policy: allow_implicit_invocation: false`, since Codex ignores that field. Give every new skill of that kind both. In Claude Code the model cannot see such a skill at all, so the user must type its `/` command. Cursor has had a bug where plugin skills with the flag vanish from the `/` menu (forum.cursor.com, March 2026); if they do, that is the cause.
 
 ---
 

@@ -14,8 +14,9 @@ Skills you run by name. They replaced the old slash commands, which all three to
 | `/pr-review <url>` | Reviews a GitHub pull request: picks the reviewers that fit the changed files, checks ripple effects, lets you choose which findings to post, and submits the review with `gh` |
 | `/commit` | Stages all changes and writes a commit message in the project's existing style |
 | `/commit-pr` | Squashes the branch into one commit and opens or updates its pull request, creating a branch first when you are on `main` or `master` |
+| `/implementation-plan <idea or PRD>` | Turns an idea or PRD into a researched, test-driven implementation plan: one document per phase, architecture and dependency documents, an `AGENTS.md` for the agents that build it, diagrams, and a review loop that checks every line against primary sources until nothing is left to decide |
 
-Run one with `/<name>` in Claude Code (or `/albino:<name>` when another plugin uses the same name) and Cursor, and with `$<name>` or `/skills` in Codex. Claude Code fills in the arguments after the name; Cursor and Codex do not pass arguments to skills, so give the subject in the same message instead. `commit`, `commit-pr`, `pr-review`, and `reviewcrew` run only when you type them, never on the agent's own initiative.
+Run one with `/<name>` in Claude Code (or `/albino:<name>` when another plugin uses the same name) and Cursor, and with `$<name>` or `/skills` in Codex. Claude Code fills in the arguments after the name; Cursor and Codex do not pass arguments to skills, so give the subject in the same message instead. All of them run only when you type them, never on the agent's own initiative.
 
 ## Review agents
 
@@ -51,7 +52,6 @@ The rest load when a task calls for them:
 | Skill | Use it for |
 |-------|------------|
 | `plugin-authoring` | Writing skills and agents that trigger reliably and use few tokens |
-| `eu-ai-act` | EU AI Act risk tiers, obligations, deadlines, and penalties |
 
 ## MCP servers
 

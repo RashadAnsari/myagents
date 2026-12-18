@@ -1,5 +1,6 @@
 ---
 name: albino-audit
+disable-model-invocation: true
 description: 'Run a single specialist reviewer of your choice against the codebase: pick one review agent (security, performance, unused code, and so on), optionally scope it to a path, and get its findings in the terminal'
 argument-hint: '[reviewer-name] [path]'
 ---
