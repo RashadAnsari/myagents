@@ -4,10 +4,10 @@ myagents installs these plugins and skills from other repositories alongside its
 
 - [agent-memory](#agent-memory)
 - [archify](#archify)
-- [brag](#brag)
 - [context7](#context7)
 - [emil-skills](#emil-skills)
 - [graphify](#graphify)
+- [humanizer](#humanizer)
 - [modern-web-guidance](#modern-web-guidance)
 - [ponytail](#ponytail)
 - [rtk](#rtk)
@@ -20,7 +20,7 @@ myagents installs these plugins and skills from other repositories alongside its
 
 ### agent-memory
 
-[agent-memory](https://github.com/RashadAnsari/agent-memory) gives agents memory that persists across sessions. They look up project decisions and your preferences before they start, and save new ones when they finish, telling you each one in the chat. Project memory follows the repository across clones and machines; user memory applies to every project. It adds `/remember`, `/forget`, and `/enrich`, which mines recent pull requests for decisions and conventions. The albino reviewers and `/reviewcrew`, `/audit`, and `/pr-review` read from it before they review.
+[agent-memory](https://github.com/RashadAnsari/agent-memory) gives agents memory that persists across sessions. They look up project decisions and your preferences before they start, and save new ones when they finish, telling you each one in the chat. Project memory follows the repository across clones and machines; user memory applies to every project. It adds `/remember`, `/forget`, and `/enrich`, which mines recent pull requests for decisions and conventions.
 
 Memory is stored in `~/.agent-memory/memory.sqlite`, and uninstalling keeps it.
 
@@ -30,23 +30,23 @@ Memory is stored in `~/.agent-memory/memory.sqlite`, and uninstalling keeps it.
 
 When it delivers a diagram it may check for a newer release to show a reminder, and never updates itself; set `ARCHIFY_UPDATE_CHECK_DISABLED=1` to turn that check off.
 
-### brag
-
-[/brag](https://github.com/latent-spaces/brag) by Latent Spaces turns the project you built into a short, shareable launch video with music, motion, and share copy. Run `/brag` (or ask "let's brag about this") in a project, and it writes the plan, share copy, and `brag.mp4` to `brag-output/`. It ships two skills: `brag`, which renders through [Hyperframes](https://hyperframes.heygen.com/), and `brag-slim`, a lighter version that builds the video directly. On newer models `/brag` switches to `brag-slim` by itself; `/brag --full` keeps the Hyperframes workflow.
-
-It needs Node.js 22 or later and FFmpeg, which the installer adds from `requirements.list`.
-
 ### context7
 
-[Context7](https://github.com/upstash/context7) by Upstash gives agents current, version-specific documentation for libraries and frameworks, pulled from their source repositories, so they stop guessing at APIs that changed after their training data. It pairs with albino's `research-first` skill, which tells agents to check the docs before answering; Context7 is where they read them. Ask a library question and it resolves the library, then fetches the relevant docs.
+[Context7](https://github.com/upstash/context7) by Upstash gives agents current, version-specific documentation for libraries and frameworks, pulled from their source repositories, so they stop guessing at APIs that changed after their training data. It pairs with albino's `dev-conventions` skill, which tells agents to check the docs before answering; Context7 is where they read them. Ask a library question and it resolves the library, then fetches the relevant docs.
 
 Context7 is optional. The installer adds it only when you are signed in to Context7: run `npx ctx7 login` (or set `CONTEXT7_API_KEY`) and rerun the installer. Without a login it prints "Skipped" and changes nothing, and a setup you already have is left as it is. Once installed, sign in once per tool, so no API key is stored on disk: run `/mcp` in Claude Code, sign in when Cursor asks, or run `codex mcp login context7`.
 
 ### emil-skills
 
-[Emil Kowalski's skills](https://github.com/emilkowalski/skills) teach agents the small interface details they tend to get wrong: the right easing and duration for an animation, a soft shadow instead of a hard border, motion that does not drop frames. They draw on his work at Vercel and Linear. The set covers building, reviewing, and auditing animations (`animate`, `animate-expo`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `animation-performance`, `animation-vocabulary`), general design (`emil-design-eng`, `apple-design`, `mobile-native`, `break-ui`, `prototype`, `pick-ui-library`), Swift (`write-swift`), and his Sonner toast library (`ask-sonner`). They complement albino's `frontend-design` skill, which sets a visual direction, and ui-ux-pro-max, which supplies styles and palettes; these focus on motion and polish.
+[Emil Kowalski's skills](https://github.com/emilkowalski/skills) teach agents the small interface details they tend to get wrong: the right easing and duration for an animation, a soft shadow instead of a hard border, motion that does not drop frames. They draw on his work at Vercel and Linear. The set covers building, reviewing, and auditing animations (`animate`, `animate-expo`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `animation-performance`, `animation-vocabulary`), general design (`emil-design-eng`, `apple-design`, `mobile-native`, `break-ui`, `prototype`, `pick-ui-library`), Swift (`write-swift`), and his Sonner toast library (`ask-sonner`).
 
-The design skills are optional and off by default, so a rerun never turns them back on. Run the installer with `MYAGENTS_UI_SKILLS=1` to install them. This covers emil-skills, ui-ux-pro-max, unslop, and albino's `frontend-design` skill in the tools that read copied or linked skills.
+### humanizer
+
+[Humanizer](https://github.com/blader/humanizer) by blader rewrites AI-sounding text so it reads like a person wrote it, without changing what it says. It is built on Wikipedia's "Signs of AI writing" guide and checks for 26 patterns, such as "not X but Y" lines, one-line closers, and filler run-ups. Run `/humanizer` with the text (`$humanizer` in Codex), or ask the agent to humanize it. albino's `/pr-review` loads it for every comment it writes.
+
+The installer adds it with the Skills CLI for all three tools, the route its README gives for Codex and other agents.
+
+The design skills are optional and off by default, so a rerun never turns them back on. Run the installer with `MYAGENTS_UI_SKILLS=1` to install them. This covers emil-skills, ui-ux-pro-max, and unslop.
 
 ### graphify
 
@@ -58,7 +58,7 @@ Each project has its own graph in its own `graphify-out/` folder, and nothing is
 
 ### modern-web-guidance
 
-[Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) by the Google Chrome team, with Microsoft Edge, Mozilla Firefox, and MDN, steers agents away from legacy web patterns and toward current browser APIs, with browser support data from Baseline and lightweight fallbacks. When a task touches the web platform, the agent searches and fetches the matching guide through the `modern-web-guidance` command, which runs locally with `npx`. It ships two skills: `modern-web-guidance` for HTML, CSS, and JavaScript, and `chrome-extensions` for Manifest V3 extensions. It complements albino's `frontend-design` skill and ui-ux-pro-max, which cover how an interface looks; this one covers which platform APIs build it.
+[Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance) by the Google Chrome team, with Microsoft Edge, Mozilla Firefox, and MDN, steers agents away from legacy web patterns and toward current browser APIs, with browser support data from Baseline and lightweight fallbacks. When a task touches the web platform, the agent searches and fetches the matching guide through the `modern-web-guidance` command, which runs locally with `npx`. It ships two skills: `modern-web-guidance` for HTML, CSS, and JavaScript, and `chrome-extensions` for Manifest V3 extensions.
 
 The command sends anonymous usage data to Google, such as the search queries the agent writes, unless `DISABLE_TELEMETRY=1` is set. The installer adds `DISABLE_TELEMETRY=1` to every command in the installed skills, so no usage data is sent and your shell profile stays unchanged.
 
@@ -78,7 +78,7 @@ Building or running the audited code needs an OS-level sandbox; without one, the
 
 ### ui-ux-pro-max
 
-[UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) by nextlevelbuilder gives agents a searchable local design database: 79 styles, 192 product palettes, 74 font pairings, 119 UX guidelines, 25 chart types, and guidance for 22 stacks, from React and SwiftUI to Flutter and Tailwind. It activates on its own when you build, review, or fix an interface, and can generate a design system for your product. It overlaps with albino's `frontend-design` skill, which sets a visual direction; this one supplies the concrete styles, palettes, and stack rules.
+[UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) by nextlevelbuilder gives agents a searchable local design database: 79 styles, 192 product palettes, 74 font pairings, 119 UX guidelines, 25 chart types, and guidance for 22 stacks, from React and SwiftUI to Flutter and Tailwind. It activates on its own when you build, review, or fix an interface, and can generate a design system for your product.
 
 Optional, like the other design skills: it installs only with `MYAGENTS_UI_SKILLS=1`.
 
@@ -100,9 +100,9 @@ It can also render a short video of the screen changing. That needs Playwright i
 |---|:---:|:---:|:---:|
 | agent-memory | ✓ | ✓ | ✓ after `/hooks` |
 | archify | ✓ | ✓ | ✓ |
-| brag | ✓ | ✓ | ✓ |
 | context7 | ✓ | ✓ | ✓ |
 | emil-skills | ✓ | ✓ | ✓ |
+| humanizer | ✓ | ✓ | ✓ |
 | modern-web-guidance | ✓ | ✓ | ✓ |
 | graphify | ✓ | ✓ | ✓ |
 | ponytail | ✓ | ✓ | ✓ after `/hooks` |
@@ -118,4 +118,4 @@ Beyond these three, the installer also sets up GitHub Copilot (Copilot CLI, the 
 - **agent-memory, albino, and ponytail** install into Copilot CLI as plugins, which the JetBrains tools load too. Their skills are also linked into `~/.copilot/skills`, and their rules are written as a marked block in the Copilot instructions files.
 - **OpenCode** gets albino's, agent-memory's, and ponytail's skills linked into `~/.config/opencode/skills`, albino's reviewer agents generated as subagents, the agent-memory MCP server in `opencode.jsonc`, the rules in `~/.config/opencode/AGENTS.md`, and rtk's plugin.
 - **The Cursor agent in JetBrains AI chat** does not load Cursor plugins, so albino's and agent-memory's skills and agents are copied into `~/.cursor`.
-- **rtk and graphify** install for all of them. The plugins that install with the Skills CLI (archify, brag, modern-web-guidance, and the design skills) reach Copilot and OpenCode through it.
+- **rtk and graphify** install for all of them. The plugins that install with the Skills CLI (archify, humanizer, modern-web-guidance, and the design skills) reach Copilot and OpenCode through it.

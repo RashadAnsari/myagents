@@ -32,7 +32,7 @@ Frontmatter: `name` (lowercase letters, numbers, hyphens, max 64 chars) and `des
 
 Write every workflow the user runs by name as a skill, never as a command: Claude Code merged commands into skills, Cursor migrates them, and Codex deprecated custom prompts. All skill rules apply, plus:
 
-- Scope `allowed-tools` to exactly what the task needs (e.g. `Bash(git add:*)`, not `Bash`).
+- Do not set `allowed-tools`: tool permissions stay with the user's own settings and prompts.
 - Declare `argument-hint` when the skill takes arguments, and consume them with `$ARGUMENTS` or positional placeholders. Validate missing arguments first and show a usage line. Only Claude Code fills them in, so say right after the first use to take the value from the user's message when the placeholder is left as written.
 - Inject live data with `` !`command` `` lines so the prompt arrives with current state (diff, status, branch) instead of instructing the model to fetch it. Only Claude Code runs them, so tell the agent to run the commands itself when they are left as written.
 - End with an explicit task framing: what to do, what not to do, what output is allowed.

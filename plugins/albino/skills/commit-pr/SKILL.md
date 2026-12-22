@@ -2,7 +2,6 @@
 name: commit-pr
 disable-model-invocation: true
 description: Squash the branch into one commit and open or update its pull request (creates a new branch first if on main/master)
-allowed-tools: Bash(git add:*), Bash(git status:*), Bash(git diff:*), Bash(git branch:*), Bash(git checkout:*), Bash(git log:*), Bash(git fetch:*), Bash(git merge-base:*), Bash(git reset --soft:*), Bash(git commit:*), Bash(git push:*), Bash(gh pr create:*), Bash(gh pr view:*), Bash(gh pr edit:*), Bash(gh repo view:*)
 ---
 
 ## Context

@@ -6,7 +6,7 @@ set -euo pipefail
 # re-injects a one-line reminder each turn. Cursor has no equivalent
 # (beforeSubmitPrompt can only block, not inject); there the alwaysApply
 # rules/session-start.mdc is re-sent every request instead.
-REMINDER="Per-turn reminder: apply AGENTS.md and the mandatory skills. Answer first, then only what changes what the user does next: no filler openers, no closing summary, no marketing words, no padded lists, no hedging on anything you can verify. Be precise and keep it short."
+REMINDER="Per-turn reminder: apply AGENTS.md and the mandatory skill. Answer first, then only what changes what the user does next: no filler openers, no closing summary, no marketing words, no padded lists, no hedging on anything you can verify. Be precise and keep it short."
 
 jq -n --arg ctx "$REMINDER" '{
   hookSpecificOutput: {

@@ -6,7 +6,7 @@
 # command  formula  needed by
 
 jq         jq       # albino hooks, skills_cli_repo_remove, agent-memory MCP registration
-node       node     # ponytail hooks, security-audit, modern-web-guidance, brag, and the Skills CLI
+node       node     # ponytail hooks, security-audit, modern-web-guidance, and the Skills CLI
 uv         uv       # agent-memory MCP server, graphify (installs the graphify command)
 rtk        rtk      # rtk hooks for every tool
-ffmpeg     ffmpeg   # brag videos and unslop story videos
+ffmpeg     ffmpeg   # unslop story videos

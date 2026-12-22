@@ -12,7 +12,7 @@ Rules for all agents and subagents working in this repository.
 
 **`plugins/albino/skills/pr-review/SKILL.md`**: add the new agent to the predefined reviewer list in Step 6 ("Select Relevant Reviewers"), including the detection rule that determines when it should be included based on changed file types or paths. If the agent is always relevant regardless of file type, add it to the "Always include" list.
 
-**`plugins/albino/skills/audit/SKILL.md`**: add the new agent as a row in the reviewer table in Step 1, with its short name, what it covers, and any aliases the user might type for it.
+**`plugins/albino/skills/albino-audit/SKILL.md`**: add the new agent as a row in the reviewer table in Step 1, with its short name, what it covers, and any aliases the user might type for it.
 
 **Failure to update all three files when adding a review agent is a violation of this rule.**
 
@@ -29,12 +29,13 @@ The mandatory skill list is injected once at session start via two mechanisms th
 - `plugins/albino/hooks/session-start.sh`: runs on Claude Code (`SessionStart` hook), Cursor (`sessionStart` hook), and Codex (`SessionStart` hook). Claude Code and Codex share one output schema, so both use the same branch. The Cursor branch is currently a no-op due to a platform bug where `additional_context` is silently dropped. Keep the hook in place for when Cursor fixes it.
 - `plugins/albino/rules/session-start.mdc`: active workaround for Cursor. Cursor loads it as an `alwaysApply` rule from the plugin's default `rules/` folder. This is the mechanism that actually delivers context to Cursor agents today.
 
-The skills currently injected:
+The skill currently injected:
 
 - `dev-conventions`
-- `research-first`
 
-These skills are mandatory and always active. Additional skills are available in `plugins/albino/skills/` but are opt-in and not injected automatically.
+It is mandatory and always active. Additional skills are available in `plugins/albino/skills/` but are opt-in and not injected automatically.
+
+The hook's Cursor output matches `session-start.mdc` word for word. For Claude Code and Codex, its subagent section leaves out the line telling subagents to read `AGENTS.md`, since both load `AGENTS.md` into every subagent; Cursor subagents start with a clean context, so they still get it. Do not add that line to agent files or skill spawn prompts.
 
 **When a new skill is added to `plugins/albino/skills/`, ask the user:**
 
@@ -81,15 +82,15 @@ Codex ships plugin hooks as untrusted. They are registered and enabled but do no
 
 The albino plugin has no `commands/` folder. Every workflow the user runs by name (`commit`, `pr-review`, `audit`, and the rest) is a skill in `plugins/albino/skills/<name>/SKILL.md`, and all three platforms load it from there:
 
-- Claude Code merged custom commands into skills: a skill creates the same `/albino:<name>` command and takes `$ARGUMENTS`, `argument-hint`, `allowed-tools`, and inline shell expansion (`` !`cmd` ``).
+- Claude Code merged custom commands into skills: a skill creates the same `/albino:<name>` command and takes `$ARGUMENTS`, `argument-hint`, and inline shell expansion (`` !`cmd` ``).
 - Cursor runs a skill with `/<name>`. Its `/migrate-to-skills` turns commands into skills the same way.
 - Codex deprecated custom prompts in favor of skills and loads plugin skills through `"skills": "./skills/"` in its manifest. Run one with `$<name>` or `/skills`.
 
-Do not add a `commands/` folder or a command generator back. Write every new workflow as a skill with `name` matching its folder.
+Do not add a `commands/` folder or a command generator back. Write every new workflow as a skill with `name` matching its folder. No skill sets `allowed-tools`: tool permissions stay with the user's own settings and prompts.
 
 Only Claude Code fills in `$ARGUMENTS` and runs `` !`cmd` `` lines. A skill that uses `$ARGUMENTS` must say, right after its first use, to take the value from the user's message when the placeholder is not filled in, and a skill that uses `` !`cmd` `` must tell the agent to run the commands itself when they are not expanded.
 
-Every skill with side effects or a high cost (`commit`, `commit-pr`, `pr-review`, `reviewcrew`, `statusline`) runs only when the user asks for it by name. It sets `disable-model-invocation: true` in `SKILL.md`, which Claude Code and Cursor read, and has an `agents/openai.yaml` with `policy: allow_implicit_invocation: false`, since Codex ignores that field. Give every new skill of that kind both. In Claude Code the model cannot see such a skill at all, so the user must type its `/` command. Cursor has had a bug where plugin skills with the flag vanish from the `/` menu (forum.cursor.com, March 2026); if they do, that is the cause.
+Every skill with side effects or a high cost (`commit`, `commit-pr`, `pr-review`, `reviewcrew`, `reportloop`, `albino-audit`) runs only when the user asks for it by name. It sets `disable-model-invocation: true` in `SKILL.md`, which Claude Code and Cursor read, and has an `agents/openai.yaml` with `policy: allow_implicit_invocation: false`, since Codex ignores that field. Give every new skill of that kind both. In Claude Code the model cannot see such a skill at all, so the user must type its `/` command. Cursor has had a bug where plugin skills with the flag vanish from the `/` menu (forum.cursor.com, March 2026); if they do, that is the cause.
 
 ---
 
@@ -134,7 +135,7 @@ If it changed, edit `docs/architecture.json` following the archify skill (keep e
 make diagram
 ```
 
-This validates and renders the diagram into `.archify/` (gitignored) and exports `docs/architecture.png`. Commit both `docs/architecture.json` and `docs/architecture.png`. Archify has no export command, so `scripts/export-diagram-png.mjs` clicks the viewer's Export > PNG in headless Chrome; set `CHROME` if Chrome is not in `/Applications`, and `ARCHIFY` if the skill is not in `~/.agents/skills/archify`.
+This validates and renders the diagram into `.archify/` (gitignored) and exports `docs/architecture.png`. Commit both `docs/architecture.json` and `docs/architecture.png`. Archify has no export command, so `scripts/export-diagram-png.mjs` clicks the viewer's Export > PNG in headless Chrome; set `CHROME` if Chrome is not in `/Applications`, and `ARCHIFY` if the skill is in neither `~/.claude/skills/archify` nor `~/.agents/skills/archify` (the newer of the two is used).
 
 ---
 
@@ -167,6 +168,5 @@ This runs plugin validation. If any step fails, fix the issue and re-run until `
 ## General Rules
 
 - Read this file before doing anything in this repository.
-- When spawning subagents, instruct each one to read `AGENTS.md` itself before acting.
 - Never write decorative section separator comments such as `# ── function_name ──`. Use plain comments or no comment at all.
 - Never use the em dash character in any output, file, or generated content. Use a colon, comma, or period instead. This applies to all text: prose, comments, docstrings, strings in code, documentation, and agent prompts.

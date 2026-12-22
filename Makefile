@@ -1,6 +1,8 @@
 .PHONY: local validate diagram
 
-ARCHIFY ?= $(HOME)/.agents/skills/archify/bin/archify.mjs
+# The Skills CLI only refreshes the copy for the tools it detects, so the other
+# copy can be stale. Use the most recently installed one.
+ARCHIFY ?= $(shell ls -t $(HOME)/.claude/skills/archify/bin/archify.mjs $(HOME)/.agents/skills/archify/bin/archify.mjs 2>/dev/null | head -1)
 
 # Run all checks for the Albino plugin.
 local: validate

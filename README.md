@@ -70,11 +70,11 @@ Each line tells you the one thing to do next. To update, run the same command ag
 
 ### albino
 
-The plugin built in this repository. It holds the working rules and the hooks that keep them loaded, always-on skills such as `research-first` and `dev-conventions`, and everyday workflows such as `/commit` and `/commit-pr`, with code review on demand. See the [albino README](plugins/albino/README.md) for every piece and how it works on each agent.
+The plugin built in this repository. It holds the working rules and the hooks that keep them loaded, the always-on `dev-conventions` skill, and everyday workflows such as `/commit` and `/commit-pr`, with code review on demand. See the [albino README](plugins/albino/README.md) for every piece and how it works on each agent.
 
 ### Third-party plugins
 
-myagents also installs plugins and skills from other repositories. See [docs/third-party-plugins.md](docs/third-party-plugins.md) for the list, what each one does, and what it needs.
+myagents also installs plugins and skills from ten other repositories. See [docs/third-party-plugins.md](docs/third-party-plugins.md) for the list, what each one does, and what it needs.
 
 Every plugin works in Claude Code, Cursor, and Codex, and the installer also sets up GitHub Copilot and OpenCode when they are installed (see [Copilot and OpenCode](docs/third-party-plugins.md#copilot-and-opencode)). Design skills and Context7 are optional: design skills install only with `MYAGENTS_UI_SKILLS=1`, and Context7 only when you are signed in. In Codex, plugins with hooks (agent-memory, albino, ponytail) start working after you run `/hooks` once to trust them.
 

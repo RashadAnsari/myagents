@@ -57,6 +57,17 @@ link_skills() {
   done
 }
 
+# Removes the links in <dest> whose target is gone from ~/.myagents, which a plugin leaves
+# behind when it drops or renames a skill. Links to anywhere else are never touched.
+prune_dangling_links() {
+  local dest="$1" link
+  for link in "$dest"/*; do
+    [ -L "$link" ] && [ ! -e "$link" ] || continue
+    case "$(readlink "$link")" in "$MYAGENTS_DIR"/*) rm -f "$link" ;; esac
+  done
+  return 0
+}
+
 # Cursor skips symlinked skill and agent folders when it runs inside another host,
 # such as the JetBrains AI chat, which also does not load Cursor plugins. So a
 # plugin's skills and agents are copied into ~/.cursor, and each copy is marked as
