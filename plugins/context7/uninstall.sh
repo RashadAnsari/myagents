@@ -6,7 +6,7 @@ set -euo pipefail
 # shellcheck source=../../scripts/install-lib.sh
 source "$MYAGENTS_DIR/scripts/install-lib.sh"
 
-ctx7() { CTX7_TELEMETRY_DISABLED=1 npx -y ctx7@latest "$@" </dev/null; }
+ctx7() { CTX7_TELEMETRY_DISABLED=1 npx_latest ctx7 ctx7 "$@" </dev/null; }
 
 # ctx7 setup always installs the context7-mcp skill, so its folder shows
 # whether there is anything to remove.

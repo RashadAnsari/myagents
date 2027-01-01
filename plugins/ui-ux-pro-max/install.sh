@@ -7,13 +7,13 @@ set -euo pipefail
 # shellcheck source=../../scripts/install-lib.sh
 source "$MYAGENTS_DIR/scripts/install-lib.sh"
 
-ui_skills_skipped "Design skills" && finish
+ui_skills_skipped "Design skills" && exit "$SKIPPED"
 
 REPO_URL="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git"
 
 # The README installs the CLI with `npm install -g ui-ux-pro-max-cli`; npx runs
 # the same latest release without leaving a global package behind.
-uipro() { npx -y ui-ux-pro-max-cli@latest "$@"; }
+uipro() { npx_latest ui-ux-pro-max-cli uipro "$@"; }
 
 UIPRO_SKILLS=(ui-ux-pro-max design design-system ui-styling brand banner-design slides)
 

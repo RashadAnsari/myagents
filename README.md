@@ -8,7 +8,7 @@
 
 Each coding agent keeps its plugins, skills, hooks, MCP servers, and rules in its own place and its own format. Set up one by hand and the others fall behind. Use two at once and they work by different rules.
 
-myagents is one installer for all three. It finds the agents on your Mac, installs the same set of plugins into each one the way that agent expects, and keeps them in step every time you run it again.
+myagents is one installer for all three. It finds the agents on your Mac or Linux machine, installs the same set of plugins into each one the way that agent expects, and keeps them in step every time you run it again.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/sedhossein/myagents/master/install.sh | bash
@@ -37,7 +37,7 @@ curl -fsSL https://raw.githubusercontent.com/sedhossein/myagents/master/install.
 
 ## Quick start
 
-On macOS, run the install command. It installs any missing tools it needs with Homebrew, and installs Homebrew first if you don't have it:
+On macOS or Linux, run the install command. On macOS it installs any missing tools it needs with Homebrew, and installs Homebrew first if you don't have it. On Linux it installs no system tools and skips the plugins whose tools are missing:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/sedhossein/myagents/master/install.sh | bash
@@ -63,6 +63,19 @@ Summary
 ```
 
 Each line tells you the one thing to do next. To update, run the same command again.
+
+### Choosing apps and plugins
+
+By default every app found gets every plugin. To limit that, set these on the install command:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/sedhossein/myagents/master/install.sh | MYAGENTS_AGENTS=claude,copilot MYAGENTS_SKIP_PLUGINS=graphify,rtk bash
+```
+
+- `MYAGENTS_AGENTS`: any of `claude`, `cursor`, `codex`, `copilot`, `opencode`.
+- `MYAGENTS_SKIP_PLUGINS`: folder names under [`plugins/`](plugins).
+
+The choice is saved in `~/.myagents`, so later runs keep it. Set a variable to an empty string to clear it. Leaving an app or plugin out does not remove what an earlier run installed; the uninstaller does.
 
 ---
 
@@ -90,7 +103,7 @@ The diagram is generated with [archify](docs/third-party-plugins.md#archify) fro
 
 ## Installing, updating, and uninstalling
 
-**Installing.** The installer downloads this repository to `~/.myagents`, installs any missing tools from [`requirements.list`](requirements.list) with Homebrew (installing Homebrew first if needed, which may ask for your password), then sets up every plugin in each of Claude Code, Cursor, and Codex that it finds. Tools you already have are left alone. `git` and `python3` come with the Xcode Command Line Tools (`xcode-select --install`).
+**Installing.** The installer downloads this repository to `~/.myagents`, on macOS installs any missing tools from [`requirements.list`](requirements.list) with Homebrew (installing Homebrew first if needed, which may ask for your password), then sets up every plugin in each of Claude Code, Cursor, and Codex that it finds. Tools you already have are left alone. `git` and `python3` come with the Xcode Command Line Tools (`xcode-select --install`).
 
 Each line of the output says what to do next, such as restarting a tool, signing in to Context7, or running `/hooks` once in Codex to trust the hooks.
 

@@ -11,7 +11,7 @@ copilot_skills_dir() { echo "${COPILOT_HOME:-$HOME/.copilot}/skills"; }
 # OpenCode reads personal skills, agents, and instructions (AGENTS.md) from one
 # folder, and its MCP servers from the opencode.jsonc inside it.
 opencode_dir() { echo "${XDG_CONFIG_HOME:-$HOME/.config}/opencode"; }
-has_opencode() { command -v opencode &>/dev/null || [ -d "$(opencode_dir)" ]; }
+has_opencode() { wanted opencode && { command -v opencode &>/dev/null || [ -d "$(opencode_dir)" ]; }; }
 
 # The design and UI skills are optional and off by default, so a rerun never turns them
 # back on. Set MYAGENTS_UI_SKILLS=1 when running the installer to install them.

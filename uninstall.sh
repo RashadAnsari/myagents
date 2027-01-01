@@ -4,6 +4,8 @@ set -euo pipefail
 
 export MYAGENTS_DIR="$HOME/.myagents"
 export MYAGENTS_MARKETPLACE="myagents"
+# Removes from every app, including ones left out of a later install.
+unset MYAGENTS_AGENTS
 
 if [ ! -f "$MYAGENTS_DIR/scripts/install-lib.sh" ] && [ ! -d "$MYAGENTS_DIR/.git" ]; then
   echo "✓ myagents is already uninstalled."

@@ -25,3 +25,4 @@ REVIEW_REPORT.md
 
 # Archify render output (docs/architecture.png is the committed export)
 .archify/
+.choice-*

@@ -10,7 +10,7 @@ source "$MYAGENTS_DIR/scripts/install-lib.sh"
 # --mcp --oauth --yes is ctx7's documented unattended form: it registers the MCP
 # server plus Context7's rule and skill, and the app runs the sign-in on first
 # use, so no API key is written to disk. A rerun reconfigures in place.
-ctx7() { CTX7_TELEMETRY_DISABLED=1 npx -y ctx7@latest "$@" </dev/null; }
+ctx7() { CTX7_TELEMETRY_DISABLED=1 npx_latest ctx7 ctx7 "$@" </dev/null; }
 
 # `ctx7 whoami` exits 0 either way, so the signed-out message is what tells them apart.
 ctx7_signed_in() {
@@ -21,7 +21,7 @@ ctx7_signed_in() {
 
 if ! ctx7_signed_in; then
   note "Context7" "Skipped: you are not signed in. Run 'npx ctx7 login', then rerun the installer to add it. An existing setup is left as it is."
-  finish
+  exit "$SKIPPED"
 fi
 
 ctx7_install() {

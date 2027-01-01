@@ -5,7 +5,7 @@ set -euo pipefail
 # shellcheck source=../../scripts/install-lib.sh
 source "$MYAGENTS_DIR/scripts/install-lib.sh"
 
-uipro() { npx -y ui-ux-pro-max-cli@latest "$@"; }
+uipro() { npx_latest ui-ux-pro-max-cli uipro "$@"; }
 
 # uipro uninstall asks for confirmation and has no flag to skip it. Without an
 # answer it removes nothing and still exits 0, so the answer is piped in.

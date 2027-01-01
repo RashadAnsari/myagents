@@ -7,7 +7,7 @@ set -euo pipefail
 # shellcheck source=../../scripts/install-lib.sh
 source "$MYAGENTS_DIR/scripts/install-lib.sh"
 
-ui_skills_skipped "Design skills" && finish
+ui_skills_skipped "Design skills" && exit "$SKIPPED"
 
 # The HTTPS URL keeps Claude Code from cloning over SSH, which needs GitHub keys.
 REPO_URL="https://github.com/heydamir/unslop.git"

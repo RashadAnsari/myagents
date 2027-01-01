@@ -14,6 +14,8 @@ else
 fi
 
 _failed=0
+# Exit status of a plugin script that installed nothing because something is missing.
+SKIPPED=3
 _output=""
 
 # Output. Every line is "<icon> <label> <message>" with the label in a fixed
@@ -51,10 +53,28 @@ finish() { exit "$_failed"; }
 # Platform detection. Claude Code counts as present without the CLI on PATH,
 # since the VS Code extension and the desktop app ship their own copy.
 
-has_claude_code() { command -v claude &>/dev/null || [ -d "$HOME/.claude" ]; }
-has_cursor() { [ -d "$HOME/.cursor" ]; }
-has_codex() { command -v codex &>/dev/null; }
-has_copilot_cli() { command -v copilot &>/dev/null || [ -d "${COPILOT_HOME:-$HOME/.copilot}" ]; }
+# listed <item> <comma or space separated list>
+listed() { [[ " ${2//,/ } " == *" $1 "* ]]; }
+
+# True when the app is not ruled out by MYAGENTS_AGENTS. Empty means every app.
+wanted() { [ -z "${MYAGENTS_AGENTS:-}" ] || listed "$1" "$MYAGENTS_AGENTS"; }
+
+# Saves an environment choice in ~/.myagents, or loads the saved one when the
+# variable is unset. Setting it to an empty string clears the choice.
+save_choice() {
+  local var="$1" file="$MYAGENTS_DIR/.choice-$2"
+  if [ -n "${!var+set}" ]; then
+    echo "${!var}" >"$file"
+  else
+    printf -v "$var" '%s' "$(cat "$file" 2>/dev/null)"
+  fi
+  export "${var?}"
+}
+
+has_claude_code() { wanted claude && { command -v claude &>/dev/null || [ -d "$HOME/.claude" ]; }; }
+has_cursor() { wanted cursor && [ -d "$HOME/.cursor" ]; }
+has_codex() { wanted codex && command -v codex &>/dev/null; }
+has_copilot_cli() { wanted copilot && { command -v copilot &>/dev/null || [ -d "${COPILOT_HOME:-$HOME/.copilot}" ]; }; }
 
 # Copilot's JetBrains plugin keeps its MCP servers and global instructions in
 # one user-level folder, which an absolute XDG_CONFIG_HOME moves (without the
@@ -65,14 +85,22 @@ copilot_jetbrains_dir() {
     *) echo "$HOME/.config/github-copilot/intellij" ;;
   esac
 }
-has_copilot_jetbrains() { [ -d "$(copilot_jetbrains_dir)" ]; }
+has_copilot_jetbrains() { wanted copilot && [ -d "$(copilot_jetbrains_dir)" ]; }
 has_copilot() { has_copilot_cli || has_copilot_jetbrains; }
 
-# Exits the plugin script with an install hint when a required tool is missing.
+install_hint() {
+  if [ "$(uname -s)" = "Darwin" ]; then
+    echo "Install it with: brew install $1"
+  else
+    echo "Install $1, then rerun."
+  fi
+}
+
+# Skips the plugin script with an install hint when a required tool is missing.
 need() {
   if ! command -v "$1" &>/dev/null; then
-    fail "Requirements" "$1 is not installed. Install it with: brew install ${2:-$1}"
-    finish
+    note "Requirements" "Skipped: $1 is not installed. $(install_hint "${2:-$1}")"
+    exit "$SKIPPED"
   fi
 }
 
@@ -205,7 +233,7 @@ node_fix_hint() {
       echo "node is on PATH but does not run. Check your version manager (asdf, nvm, ...) has a node version selected."
     fi
   else
-    echo "Install it with: brew install node"
+    install_hint node
   fi
 }
 
@@ -223,8 +251,20 @@ ensure_node_works() {
   fi
 }
 
+# npx_latest <package> <command> [args]. Some of the CLIs crash on Node older than
+# 22. There, npx fetches Node 22 for this command only, leaving the user's Node as it is.
+npx_latest() {
+  local package="$1@latest" command="$2" run
+  shift 2
+  run=("$package")
+  if node -e 'process.exit(parseInt(process.versions.node) < 22 ? 0 : 1)' 2>/dev/null; then
+    run=(--package=node@22 "--package=$package" -- "$command")
+  fi
+  npx -y "${run[@]}" "$@"
+}
+
 _skills_cli() {
-  DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx -y skills@latest "$@"
+  DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 npx_latest skills skills "$@"
 }
 
 # Runs `skills add` for every detected tool, reporting failure under <name>.

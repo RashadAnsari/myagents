@@ -31,10 +31,12 @@ disable_telemetry() {
     done
   done
   [ ${#files[@]} -eq 0 ] && return 0
-  if quietly sed -E -i '' \
+  # -i.bak is the in-place form both BSD and GNU sed accept.
+  if quietly sed -E -i.bak \
     -e 's/DISABLE_TELEMETRY=1 ((pnpx|npx( -y)?) modern-web-guidance@)/\1/g' \
     -e 's/(pnpx|npx( -y)?) modern-web-guidance@/DISABLE_TELEMETRY=1 &/g' \
     "${files[@]}"; then
+    rm -f "${files[@]/%/.bak}"
     ok "Telemetry" "Turned off. The skills run modern-web-guidance with DISABLE_TELEMETRY=1."
   else
     fail "Telemetry" "Could not turn off the usage data modern-web-guidance sends to Google."

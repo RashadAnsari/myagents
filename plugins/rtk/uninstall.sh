@@ -5,8 +5,6 @@ set -euo pipefail
 # shellcheck source=../../scripts/install-lib.sh
 source "$MYAGENTS_DIR/scripts/install-lib.sh"
 
-need rtk
-
 # $3 is a command that succeeds while rtk's files for that tool are still there.
 rtk_remove() {
   local label="$1" hint="$2" present="$3"
